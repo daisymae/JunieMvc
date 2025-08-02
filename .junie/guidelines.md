@@ -182,3 +182,17 @@ logger.atDebug()
 * **Multiple outputs and formats:** Direct logs to consoles, rolling files, databases, or remote systems, and choose formats like JSON for seamless ingestion into ELK, Loki, or other log-analysis tools.
 
 * **Better tooling and analysis:** Structured logs and controlled log levels make it easier to filter noise, automate alerts, and visualize application behavior in real time.
+
+## 15. Database Migrations with Flyway
+* Use Flyway for versioned database schema migrations to ensure consistent database state across all environments.
+* Place migration scripts in the default location: `src/main/resources/db/migration`.
+* Follow the standard Flyway naming convention: `V{version}__{description}.sql` (e.g., `V1__create_tables.sql`, `V2__add_indexes.sql`).
+* Keep migrations immutable once they've been applied to any environment.
+
+**Explanation:**
+
+* **Consistent database state:** Flyway tracks which migrations have been applied through its schema history table (default: `flyway_schema_history`), ensuring that each environment has the same database structure.
+* **Automatic execution:** Spring Boot automatically detects and runs Flyway migrations on startup when the Flyway dependency is present in the classpath.
+* **Version control:** The versioned migrations (`V` prefix) are applied in order based on their version number, allowing for a predictable and repeatable database evolution.
+* **Naming convention:** The standard format `V{version}__{description}.sql` uses double underscores between version and description. The version can include dots for major/minor versioning (e.g., `V1.1`, `V2.0.1`).
+* **Repeatable migrations:** For migrations that should be re-applied whenever their content changes (like views or stored procedures), use the `R__` prefix instead (e.g., `R__create_views.sql`).
