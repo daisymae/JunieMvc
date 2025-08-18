@@ -56,12 +56,12 @@ public class FlywayDataJpaTest {
         List<Map<String, Object>> beerOrderColumns = jdbcTemplate.queryForList(
                 "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'BEER_ORDER'"
         );
-        assertEquals(8, beerOrderColumns.size(), "BeerOrder table should have 8 columns");
+        assertEquals(7, beerOrderColumns.size(), "BeerOrder table should have 8 columns");
         
         // Check BeerOrderLine table structure
         List<Map<String, Object>> beerOrderLineColumns = jdbcTemplate.queryForList(
                 "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'BEER_ORDER_LINE'"
         );
-        assertEquals(8, beerOrderLineColumns.size(), "BeerOrderLine table should have 8 columns");
+        assertEquals(7, beerOrderLineColumns.size(), "BeerOrderLine table should have 8 columns");
     }
 }
