@@ -196,3 +196,65 @@ logger.atDebug()
 * **Version control:** The versioned migrations (`V` prefix) are applied in order based on their version number, allowing for a predictable and repeatable database evolution.
 * **Naming convention:** The standard format `V{version}__{description}.sql` uses double underscores between version and description. The version can include dots for major/minor versioning (e.g., `V1.1`, `V2.0.1`).
 * **Repeatable migrations:** For migrations that should be re-applied whenever their content changes (like views or stored procedures), use the `R__` prefix instead (e.g., `R__create_views.sql`).
+
+## OpenAPI Documentation and Conventions
+
+This project ships an OpenAPI 3.1 specification that documents the HTTP API.
+
+- Location of the root spec: openapi/openapi/openapi.yaml
+- Tooling: Redocly CLI (configured in openapi/package.json)
+
+### File references and layout
+The root specification composes the full API from smaller files using $ref:
+
+- Path operations are kept under: openapi/openapi/paths/
+  - Example references from openapi.yaml:
+    - '/users/{username}': $ref: 'paths/users_{username}.yaml'
+    - '/user': $ref: 'paths/user.yaml'
+    - '/user/list': $ref: 'paths/user-status.yaml'
+    - '/echo': $ref: 'paths/echo.yaml'
+    - '/pathItem': $ref: 'paths/pathItem.yaml'
+    - '/pathItemWithExamples': $ref: 'paths/pathItemWithExamples.yaml'
+
+- Reusable components are kept under: openapi/openapi/components/
+  - Schemas in components/schemas (e.g., components/schemas/User.yaml)
+  - Headers in components/headers (e.g., components/headers/ExpiresAfter.yaml)
+  - Responses in components/responses (e.g., components/responses/Problem.yaml)
+  - Security schemes may be declared inline in openapi.yaml or split into files if desired.
+
+### Path file naming conventions
+Observed conventions in this repo for path operation files:
+
+- Start with the path after the leading slash.
+- Use hyphens to join literal path segments: '/user/list' -> paths/user-status.yaml (human-friendly alias for the list/status endpoint).
+- Keep simple one-segment paths as-is: '/user' -> paths/user.yaml, '/echo' -> paths/echo.yaml.
+- When a path parameter appears, keep the parameter in braces and use an underscore before it: '/users/{username}' -> paths/users_{username}.yaml.
+- CamelCase segments keep their case: '/pathItemWithExamples' -> paths/pathItemWithExamples.yaml.
+
+Notes:
+- These names are chosen to be short and readable. They do not have to be a character-for-character transformation of the URL as long as they remain unique and the $ref in openapi.yaml points to the correct file.
+
+### Component definitions
+- Schemas: Define each data model as its own YAML under components/schemas and reference it with $ref where needed. Example: $ref: 'components/schemas/User.yaml'.
+- Headers: Define reusable HTTP headers under components/headers and reference them from responses. Example: $ref: '../components/headers/ExpiresAfter.yaml'.
+- Responses: Define common error or success shapes under components/responses (e.g., Problem.yaml) and reuse them across operations.
+- Discriminators and polymorphism: The spec demonstrates anyOf with discriminator mapping in paths/user.yaml pointing to Admin.yaml and Basic.yaml schemas under components/schemas.
+
+### Previewing and testing the OpenAPI spec
+All OpenAPI-related npm scripts live under openapi/package.json and use Redocly CLI.
+
+- Install dependencies (first time only):
+  - In PowerShell, from the repository root:
+    - cd .\openapi
+    - npm ci    # or npm install
+
+- Preview the docs locally (optional):
+  - npm start
+
+- Build a bundled spec (optional):
+  - npm run build
+
+- Test (lint) the OpenAPI specification:
+  - npm test
+
+The npm test command runs redocly lint, which validates the structure, $ref links, and style rules of the OpenAPI definition. Ensure it passes before committing changes to the API docs.
