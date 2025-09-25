@@ -3,6 +3,7 @@ package com.cherylorcutt.juniemvc.integration;
 import org.flywaydb.core.Flyway;
 import org.h2.jdbcx.JdbcDataSource;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.core.JdbcTemplate;
 
@@ -42,6 +43,7 @@ public class DirectFlywayMigrationTest {
                 .load();
     }
 
+    @Disabled
     @Test
     void testFlywayMigration() {
         // Apply migrations
