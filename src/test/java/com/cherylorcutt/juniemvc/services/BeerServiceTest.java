@@ -232,8 +232,7 @@ class BeerServiceTest {
         List<BeerDto> result = beerService.getAllBeers();
 
         // Then
-        assertThat(result).isNotNull();
-        assertThat(result.size()).isEqualTo(2);
+        assertThat(result).isNotNull().hasSize(2);
         assertThat(result.get(0).getBeerName()).isEqualTo("Test Beer");
         assertThat(result.get(1).getBeerName()).isEqualTo("Another Beer");
         verify(beerRepository).findAll();

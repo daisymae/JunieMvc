@@ -1,25 +1,18 @@
 package com.cherylorcutt.juniemvc.entities;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.Version;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
+import lombok.experimental.SuperBuilder;
+import lombok.Builder;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -27,18 +20,11 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+@SuperBuilder
 @Entity
 @ToString(exclude = "beerOrderLines")
-@EqualsAndHashCode(of = "id")
-public class Beer {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
-
-    @Version
-    private Integer version;
+@EqualsAndHashCode(of = {"id", "beerName"})
+public class Beer extends BaseEntity {
 
     private String beerName;
     private String beerStyle;
@@ -46,13 +32,6 @@ public class Beer {
     private Integer quantityOnHand;
     private BigDecimal price;
 
-    @CreationTimestamp
-    @Column(updatable = false)
-    private LocalDateTime createdDate;
-
-    @UpdateTimestamp
-    private LocalDateTime updateDate;
-    
     @OneToMany(mappedBy = "beer", fetch = FetchType.LAZY)
     @Builder.Default
     private Set<BeerOrderLine> beerOrderLines = new HashSet<>();
