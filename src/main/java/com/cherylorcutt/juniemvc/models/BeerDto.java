@@ -21,15 +21,18 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @Builder
 public class BeerDto {
+//    read only
     private Integer id;
     private Integer version;
     
     @NotBlank(message = "Beer name is required")
     private String beerName;
-    
+
+//    style of the beer: ALE, PALE ALE, IPA, etc.
     @NotBlank(message = "Beer style is required")
     private String beerStyle;
-    
+
+//    Universal Product Code (UPC) is a barcode standard for identifying products.
     @NotBlank(message = "UPC is required")
     private String upc;
     

@@ -1,0 +1,79 @@
+parameters:
+  - name: id
+    in: path
+    description: Unique identifier of the beer.
+    required: true
+    schema:
+      type: integer
+      format: int32
+get:
+  tags:
+    - Beer
+  summary: Get beer by id
+  description: Retrieve a beer by its id.
+  operationId: getBeerById
+  responses:
+    '200':
+      description: Beer found.
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Beer.yaml'
+          examples:
+            sample:
+              value:
+                id: 101
+                version: 1
+                beerName: Hoppy Trails IPA
+                beerStyle: IPA
+                upc: '012345678905'
+                price: 9.99
+                quantityOnHand: 24
+    '404':
+      description: Beer not found
+      $ref: ../components/responses/Problem.yaml
+put:
+  tags:
+    - Beer
+  summary: Update beer
+  description: Update an existing beer by id.
+  operationId: updateBeer
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/Beer.yaml'
+        examples:
+          request:
+            value:
+              beerName: Hoppy Trails IPA (New)
+              beerStyle: IPA
+              upc: '012345678905'
+              price: 10.49
+              quantityOnHand: 20
+  responses:
+    '200':
+      description: Updated beer.
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Beer.yaml'
+    '400':
+      description: Validation error
+      $ref: ../components/responses/Problem.yaml
+    '404':
+      description: Beer not found
+      $ref: ../components/responses/Problem.yaml
+delete:
+  tags:
+    - Beer
+  summary: Delete beer
+  description: Delete a beer by id.
+  operationId: deleteBeer
+  responses:
+    '204':
+      description: Successfully deleted (no content).
+    '404':
+      description: Beer not found
+      $ref: ../components/responses/Problem.yaml

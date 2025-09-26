@@ -1,0 +1,49 @@
+title: Beer
+description: Beer resource with basic product and inventory information.
+type: object
+properties:
+  id:
+    type: integer
+    format: int32
+    readOnly: true
+    description: Unique identifier of the beer (assigned by the server).
+    example: 101
+  version:
+    type: integer
+    format: int32
+    readOnly: true
+    description: Version number for optimistic locking.
+    example: 3
+  beerName:
+    type: string
+    description: Human-friendly name of the beer.
+    minLength: 1
+    example: Hoppy Trails IPA
+  beerStyle:
+    type: string
+    description: Style of the beer such as ALE, PALE ALE, IPA, STOUT, LAGER.
+    minLength: 1
+    example: IPA
+  upc:
+    type: string
+    description: Universal Product Code (UPC) barcode string used to identify the product.
+    minLength: 1
+    example: '012345678905'
+  price:
+    type: number
+    format: double
+    description: Unit price of the beer (must be positive).
+    minimum: 0.01
+    example: 9.99
+  quantityOnHand:
+    type: integer
+    format: int32
+    description: Available inventory on hand (must be zero or positive).
+    minimum: 0
+    example: 24
+required:
+  - beerName
+  - beerStyle
+  - upc
+  - price
+  - quantityOnHand
