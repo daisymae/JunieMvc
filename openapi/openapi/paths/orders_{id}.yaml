@@ -1,0 +1,42 @@
+parameters:
+  - name: id
+    in: path
+    description: Unique identifier of the beer order.
+    required: true
+    schema:
+      type: integer
+      format: int32
+get:
+  tags:
+    - Beer Order
+  summary: Get beer order by id
+  description: Retrieve a beer order by its id.
+  operationId: getBeerOrderById
+  responses:
+    '200':
+      description: Order found.
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerOrder.yaml'
+          examples:
+            sample:
+              value:
+                id: 1001
+                version: 1
+                orderStatus: NEW
+                orderStatusCallbackUrl: https://client.example.com/order-status/callback
+                customerId: 42
+                beerOrderLines:
+                  - id: 501
+                    version: 1
+                    beerId: 101
+                    beerName: Hoppy Trails IPA
+                    beerStyle: IPA
+                    upc: '012345678905'
+                    orderQuantity: 12
+                createdDate: '2025-09-20T15:30:45Z'
+                updateDate: '2025-09-20T15:30:45Z'
+    '404':
+      description: Order not found
+      $ref: ../components/responses/Problem.yaml

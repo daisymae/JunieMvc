@@ -1,0 +1,58 @@
+parameters:
+  - name: customerId
+    in: path
+    description: Unique identifier of the customer.
+    required: true
+    schema:
+      type: integer
+      format: int32
+get:
+  tags:
+    - Beer Order
+  summary: List beer orders by customer id
+  description: Retrieve all beer orders placed by a specific customer.
+  operationId: listBeerOrdersByCustomer
+  responses:
+    '200':
+      description: Successful response with beer orders for the specified customer.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../components/schemas/BeerOrder.yaml'
+          examples:
+            sample:
+              summary: Example customer orders list
+              value:
+                - id: 1003
+                  version: 1
+                  orderStatus: NEW
+                  customerId: 42
+                  beerOrderLines:
+                    - id: 503
+                      version: 1
+                      beerId: 103
+                      beerName: Summer Lager
+                      beerStyle: LAGER
+                      upc: '111111111111'
+                      orderQuantity: 24
+                  createdDate: '2025-09-22T08:00:00Z'
+                  updateDate: '2025-09-22T08:00:00Z'
+                - id: 1004
+                  version: 1
+                  orderStatus: CANCELLED
+                  customerId: 42
+                  beerOrderLines:
+                    - id: 504
+                      version: 1
+                      beerId: 104
+                      beerName: Autumn Amber
+                      beerStyle: ALE
+                      upc: '222222222222'
+                      orderQuantity: 12
+                  createdDate: '2025-09-23T09:15:00Z'
+                  updateDate: '2025-09-23T10:00:00Z'
+    '400':
+      description: Bad request
+      $ref: ../components/responses/Problem.yaml

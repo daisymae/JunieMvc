@@ -1,0 +1,45 @@
+title: BeerOrderLine
+description: Line item within a beer order representing a specific beer and the quantity ordered.
+type: object
+properties:
+  id:
+    type: integer
+    format: int32
+    readOnly: true
+    description: Unique identifier of the order line (assigned by the server).
+    example: 501
+  version:
+    type: integer
+    format: int32
+    readOnly: true
+    description: Version number for optimistic locking.
+    example: 1
+  beerId:
+    type: integer
+    format: int32
+    description: Identifier of the beer being ordered.
+    example: 101
+  beerName:
+    type: string
+    readOnly: true
+    description: Name of the beer. Provided in responses for convenience.
+    example: Hoppy Trails IPA
+  beerStyle:
+    type: string
+    readOnly: true
+    description: Style of the beer (e.g., IPA, STOUT, LAGER). Provided in responses for convenience.
+    example: IPA
+  upc:
+    type: string
+    readOnly: true
+    description: Universal Product Code barcode for the beer. Provided in responses for convenience.
+    example: '012345678905'
+  orderQuantity:
+    type: integer
+    format: int32
+    description: Number of units ordered (must be positive).
+    minimum: 1
+    example: 12
+required:
+  - beerId
+  - orderQuantity

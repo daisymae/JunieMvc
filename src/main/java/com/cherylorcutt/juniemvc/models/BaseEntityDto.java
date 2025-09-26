@@ -19,8 +19,11 @@ import java.time.LocalDateTime;
 public abstract class BaseEntityDto {
     // read only
     private Integer id;
+    // read only
     private Integer version;
 
+    // read only
     private LocalDateTime createdDate;
+    // read only
     private LocalDateTime updateDate;
 }

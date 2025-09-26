@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   version: 1.0.0
-  title: Example API
+  title: Beer API
   termsOfService: https://example.com/terms/
   contact:
     name: Contact our support
@@ -44,27 +44,15 @@ externalDocs:
   description: "Find out how to create a GitHub repo for your OpenAPI definition."
   url: 'https://github.com/Redocly/create-openapi-repo'
 tags:
-  - name: Echo
-    description: "Example echo operations."
-  - name: User
-    description: "Example actions on user accounts."
-  - name: Admin
-    description: "Example operations reserved for administrators."
-  - name: Info
-    description: "Example operations for retrieving information."
-  - name: Tag
-    description: "This is a tag description."
   - name: Beer
     description: "Operations for managing beers (CRUD)."
+  - name: Beer Order
+    description: "Operations for managing beer orders."
 x-tagGroups:
   - name: General
     tags:
-      - User
-      - Info
-      - Echo
-  - name: Administration
-    tags:
-      - Admin
+      - Beer
+      - Beer Order
 servers:
   - url: https://{tenant}/api/v1
     variables:
@@ -74,22 +62,18 @@ servers:
   - url: https://example.com/api/v1
 security: []
 paths:
-  '/users/{username}':
-    $ref: 'paths/users_{username}.yaml'
-  '/user':
-    $ref: 'paths/user.yaml'
-  '/user/list':
-    $ref: 'paths/user-status.yaml'
-  /pathItem:
-    $ref: paths/pathItem.yaml
-  /pathItemWithExamples:
-    $ref: paths/pathItemWithExamples.yaml
-  '/echo':
-    $ref: 'paths/echo.yaml'
   '/beers':
     $ref: 'paths/beers.yaml'
   '/beers/{id}':
     $ref: 'paths/beers_{id}.yaml'
+  '/orders':
+    $ref: 'paths/orders.yaml'
+  '/orders/{id}':
+    $ref: 'paths/orders_{id}.yaml'
+  '/orders/customer/{customerId}':
+    $ref: 'paths/orders_customer_{customerId}.yaml'
+  '/orders/{id}/cancel':
+    $ref: 'paths/orders_{id}_cancel.yaml'
 components:
   securitySchemes:
     main_auth:
@@ -109,21 +93,4 @@ components:
     basic_auth:
       type: http
       scheme: basic
-webhooks:
-  userInfo:
-    post:
-      summary: New user webhook
-      description: "Information about a new user in the system."
-      operationId: userInfo
-      tags:
-        - Info
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: 'components/schemas/User.yaml'
-      responses:
-        '200':
-          description: "Successfully retrieved information about a new user."
-      security:
-        - api_key: []
+

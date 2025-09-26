@@ -3,10 +3,10 @@ package com.cherylorcutt.juniemvc.models;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
 /**
  * Data Transfer Object for BeerOrderLine operations
@@ -15,11 +15,8 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
-public class BeerOrderLineDto {
-    private Integer id;
-    private Integer version;
-    
+@SuperBuilder
+public class BeerOrderLineDto extends BaseEntityDto {
     @NotNull(message = "Order quantity is required")
     @Positive(message = "Order quantity must be positive")
     private Integer orderQuantity;

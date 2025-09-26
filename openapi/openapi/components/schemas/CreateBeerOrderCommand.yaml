@@ -1,0 +1,23 @@
+title: CreateBeerOrderCommand
+description: Command payload to create a new beer order.
+type: object
+properties:
+  customerId:
+    type: integer
+    format: int32
+    description: Identifier of the customer placing the order.
+    example: 42
+  beerOrderLines:
+    type: array
+    description: One or more beer order lines to create with the order.
+    minItems: 1
+    items:
+      $ref: 'BeerOrderLineCommand.yaml'
+  orderStatusCallbackUrl:
+    type: string
+    format: uri
+    description: Optional callback URL to receive asynchronous order status updates.
+    example: https://client.example.com/order-status/callback
+required:
+  - customerId
+  - beerOrderLines

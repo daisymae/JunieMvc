@@ -1,0 +1,50 @@
+title: BeerOrder
+description: Beer order resource including customer, status, and line items.
+type: object
+properties:
+  id:
+    type: integer
+    format: int32
+    readOnly: true
+    description: Unique identifier of the beer order (assigned by the server).
+    example: 1001
+  version:
+    type: integer
+    format: int32
+    readOnly: true
+    description: Version number for optimistic locking.
+    example: 2
+  orderStatus:
+    type: string
+    readOnly: true
+    description: Current status of the order (e.g., NEW, ALLOCATED, PICKED_UP, CANCELLED).
+    example: NEW
+  orderStatusCallbackUrl:
+    type: string
+    format: uri
+    description: Optional callback URL to receive status updates for this order.
+    example: https://client.example.com/order-status/callback
+  customerId:
+    type: integer
+    format: int32
+    description: Identifier of the customer who placed the order.
+    example: 42
+  beerOrderLines:
+    type: array
+    description: Collection of line items belonging to this order.
+    items:
+      $ref: 'BeerOrderLine.yaml'
+  createdDate:
+    type: string
+    format: date-time
+    readOnly: true
+    description: Timestamp when the order was created.
+    example: '2025-09-20T15:30:45Z'
+  updateDate:
+    type: string
+    format: date-time
+    readOnly: true
+    description: Timestamp when the order was last updated.
+    example: '2025-09-21T10:12:00Z'
+required:
+  - customerId

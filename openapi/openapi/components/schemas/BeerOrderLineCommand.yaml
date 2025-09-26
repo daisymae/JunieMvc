@@ -1,0 +1,18 @@
+title: BeerOrderLineCommand
+description: Command payload for a single line item to be included in a beer order.
+type: object
+properties:
+  beerId:
+    type: integer
+    format: int32
+    description: Identifier of the beer to order.
+    example: 101
+  orderQuantity:
+    type: integer
+    format: int32
+    description: Number of units requested (must be positive).
+    minimum: 1
+    example: 12
+required:
+  - beerId
+  - orderQuantity

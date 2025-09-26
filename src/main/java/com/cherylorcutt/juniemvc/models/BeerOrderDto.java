@@ -3,12 +3,11 @@ package com.cherylorcutt.juniemvc.models;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -18,10 +17,8 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
-public class BeerOrderDto {
-    private Integer id;
-    private Integer version;
+@SuperBuilder
+public class BeerOrderDto extends BaseEntityDto {
     private String orderStatus;
     private String orderStatusCallbackUrl;
     
@@ -30,7 +27,4 @@ public class BeerOrderDto {
     
     @Valid
     private List<BeerOrderLineDto> beerOrderLines;
-    
-    private LocalDateTime createdDate;
-    private LocalDateTime updateDate;
 }

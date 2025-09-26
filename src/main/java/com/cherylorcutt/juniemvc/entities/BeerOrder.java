@@ -2,10 +2,8 @@ package com.cherylorcutt.juniemvc.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
+import lombok.experimental.SuperBuilder;
 
-import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -13,18 +11,10 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+@SuperBuilder
 @Entity
 @ToString(exclude = {"customer", "beerOrderLines"})
-@EqualsAndHashCode(of = "id")
-public class BeerOrder {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
-
-    @Version
-    private Integer version;
+public class BeerOrder extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus;
@@ -38,13 +28,6 @@ public class BeerOrder {
     @Builder.Default
     private Set<BeerOrderLine> beerOrderLines = new HashSet<>();
 
-    @CreationTimestamp
-    @Column(updatable = false)
-    private LocalDateTime createdDate;
-
-    @UpdateTimestamp
-    private LocalDateTime updateDate;
-    
     // Helper method to manage bidirectional relationship
     public void addBeerOrderLine(BeerOrderLine beerOrderLine) {
         beerOrderLines.add(beerOrderLine);

@@ -1,0 +1,103 @@
+get:
+  tags:
+    - Beer Order
+  summary: List beer orders
+  description: Retrieve all beer orders.
+  operationId: listBeerOrders
+  responses:
+    '200':
+      description: Successful response with all beer orders.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../components/schemas/BeerOrder.yaml'
+          examples:
+            sample:
+              summary: Example list of beer orders
+              value:
+                - id: 1001
+                  version: 1
+                  orderStatus: NEW
+                  orderStatusCallbackUrl: https://client.example.com/order-status/callback
+                  customerId: 42
+                  beerOrderLines:
+                    - id: 501
+                      version: 1
+                      beerId: 101
+                      beerName: Hoppy Trails IPA
+                      beerStyle: IPA
+                      upc: '012345678905'
+                      orderQuantity: 12
+                  createdDate: '2025-09-20T15:30:45Z'
+                  updateDate: '2025-09-20T15:30:45Z'
+                - id: 1002
+                  version: 2
+                  orderStatus: ALLOCATED
+                  customerId: 43
+                  beerOrderLines:
+                    - id: 502
+                      version: 1
+                      beerId: 102
+                      beerName: Dark Matter Stout
+                      beerStyle: STOUT
+                      upc: '098765432109'
+                      orderQuantity: 6
+                  createdDate: '2025-09-21T10:12:00Z'
+                  updateDate: '2025-09-21T10:12:00Z'
+    '400':
+      description: Bad request
+      $ref: ../components/responses/Problem.yaml
+post:
+  tags:
+    - Beer Order
+  summary: Create a beer order
+  description: Create a new beer order.
+  operationId: createBeerOrder
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/CreateBeerOrderCommand.yaml'
+        examples:
+          request:
+            summary: Example create order payload
+            value:
+              customerId: 42
+              orderStatusCallbackUrl: https://client.example.com/order-status/callback
+              beerOrderLines:
+                - beerId: 101
+                  orderQuantity: 12
+                - beerId: 102
+                  orderQuantity: 6
+  responses:
+    '201':
+      description: Created order.
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerOrder.yaml'
+          examples:
+            created:
+              summary: Example created order
+              value:
+                id: 1001
+                version: 1
+                orderStatus: NEW
+                orderStatusCallbackUrl: https://client.example.com/order-status/callback
+                customerId: 42
+                beerOrderLines:
+                  - id: 501
+                    version: 1
+                    beerId: 101
+                    beerName: Hoppy Trails IPA
+                    beerStyle: IPA
+                    upc: '012345678905'
+                    orderQuantity: 12
+                createdDate: '2025-09-20T15:30:45Z'
+                updateDate: '2025-09-20T15:30:45Z'
+    '400':
+      description: Validation error
+      $ref: ../components/responses/Problem.yaml

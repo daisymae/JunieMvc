@@ -1,0 +1,20 @@
+parameters:
+  - name: id
+    in: path
+    description: Unique identifier of the beer order to cancel.
+    required: true
+    schema:
+      type: integer
+      format: int32
+put:
+  tags:
+    - Beer Order
+  summary: Cancel beer order
+  description: Cancel an existing beer order by id.
+  operationId: cancelBeerOrder
+  responses:
+    '204':
+      description: Successfully cancelled (no content).
+    '404':
+      description: Order not found
+      $ref: ../components/responses/Problem.yaml
