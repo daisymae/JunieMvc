@@ -13,7 +13,7 @@ import java.util.Set;
 @AllArgsConstructor
 @SuperBuilder
 @Entity
-@ToString(exclude = {"customer", "beerOrderLines"})
+@ToString(exclude = {"customer", "beerOrderLines", "shipments"})
 public class BeerOrder extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
@@ -28,10 +28,25 @@ public class BeerOrder extends BaseEntity {
     @Builder.Default
     private Set<BeerOrderLine> beerOrderLines = new HashSet<>();
 
-    // Helper method to manage bidirectional relationship
+    @OneToMany(mappedBy = "beerOrder", fetch = FetchType.LAZY)
+    @Builder.Default
+    private Set<BeerOrderShipment> shipments = new HashSet<>();
+
+    // Helper method to manage bidirectional relationship for order lines
     public void addBeerOrderLine(BeerOrderLine beerOrderLine) {
         beerOrderLines.add(beerOrderLine);
         beerOrderLine.setBeerOrder(this);
+    }
+
+    // Helper methods to manage bidirectional relationship for shipments
+    public void addShipment(BeerOrderShipment shipment) {
+        shipments.add(shipment);
+        shipment.setBeerOrder(this);
+    }
+
+    public void removeShipment(BeerOrderShipment shipment) {
+        shipments.remove(shipment);
+        shipment.setBeerOrder(null);
     }
     
     // Order status enum

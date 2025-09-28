@@ -77,6 +77,28 @@ public class GlobalExceptionHandler {
     }
     
     /**
+     * Handle ShipmentNotFoundException
+     */
+    @ExceptionHandler(ShipmentNotFoundException.class)
+    public ResponseEntity<ProblemDetail> handleShipmentNotFoundException(ShipmentNotFoundException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.NOT_FOUND, ex.getMessage());
+        problemDetail.setTitle("Shipment Not Found");
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(problemDetail);
+    }
+
+    /**
+     * Handle DuplicateResourceException
+     */
+    @ExceptionHandler(DuplicateResourceException.class)
+    public ResponseEntity<ProblemDetail> handleDuplicateResourceException(DuplicateResourceException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT, ex.getMessage());
+        problemDetail.setTitle("Duplicate Resource");
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(problemDetail);
+    }
+    
+    /**
      * Handle InvalidOrderStateException
      * 
      * @param ex the InvalidOrderStateException

@@ -1,0 +1,36 @@
+type: object
+properties:
+  id:
+    type: integer
+    format: int32
+  version:
+    type: integer
+    format: int32
+  beerOrderId:
+    type: integer
+    format: int32
+    description: Identifier of the beer order this shipment belongs to.
+  shipmentDate:
+    type: string
+    format: date
+    description: Date when the shipment was sent.
+  carrier:
+    type: string
+    maxLength: 100
+    description: Name of the shipping carrier.
+  trackingNumber:
+    type: string
+    maxLength: 100
+    description: Unique tracking number provided by the carrier.
+required:
+  - beerOrderId
+  - shipmentDate
+  - carrier
+  - trackingNumber
+example:
+  id: 10
+  version: 1
+  beerOrderId: 42
+  shipmentDate: 2025-09-28
+  carrier: UPS
+  trackingNumber: 1Z999AA10123456784

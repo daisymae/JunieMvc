@@ -100,5 +100,11 @@ class FlywayMigrationTest {
                 "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'BEER_ORDER_LINE'"
         );
         assertEquals(7, beerOrderLineColumns.size(), "BeerOrderLine table should have 7 columns");
+        
+        // Check BeerOrderShipment table structure
+        List<Map<String, Object>> beerOrderShipmentColumns = jdbcTemplate.queryForList(
+                "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'BEER_ORDER_SHIPMENT'"
+        );
+        assertEquals(8, beerOrderShipmentColumns.size(), "BeerOrderShipment table should have 8 columns");
     }
 }

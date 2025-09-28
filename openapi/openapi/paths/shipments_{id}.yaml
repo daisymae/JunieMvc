@@ -1,0 +1,72 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    description: Shipment id
+    schema:
+      type: integer
+      format: int32
+get:
+  tags:
+    - Beer Order Shipment
+  summary: Get shipment by id
+  operationId: getShipmentById
+  responses:
+    '200':
+      description: Shipment found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerOrderShipment.yaml'
+    '404':
+      description: Shipment not found
+      $ref: ../components/responses/Problem.yaml
+put:
+  tags:
+    - Beer Order Shipment
+  summary: Update shipment by id
+  operationId: updateShipment
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            shipmentDate:
+              type: string
+              format: date
+            carrier:
+              type: string
+              maxLength: 100
+            trackingNumber:
+              type: string
+              maxLength: 100
+          required:
+            - shipmentDate
+            - carrier
+            - trackingNumber
+  responses:
+    '200':
+      description: Updated shipment
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerOrderShipment.yaml'
+    '404':
+      description: Shipment not found
+      $ref: ../components/responses/Problem.yaml
+    '409':
+      description: Duplicate tracking number
+      $ref: ../components/responses/Problem.yaml
+delete:
+  tags:
+    - Beer Order Shipment
+  summary: Delete shipment by id
+  operationId: deleteShipment
+  responses:
+    '204':
+      description: No Content
+    '404':
+      description: Shipment not found
+      $ref: ../components/responses/Problem.yaml

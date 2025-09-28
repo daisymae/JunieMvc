@@ -50,12 +50,15 @@ tags:
     description: "Operations for managing beer orders."
   - name: Customer
     description: "Operations for managing customers."
+  - name: Beer Order Shipment
+    description: "Operations for managing beer order shipments."
 x-tagGroups:
   - name: General
     tags:
       - Beer
       - Beer Order
       - Customer
+      - Beer Order Shipment
 servers:
   - url: https://{tenant}/api/v1
     variables:
@@ -81,6 +84,10 @@ paths:
     $ref: 'paths/customers.yaml'
   '/customers/{id}':
     $ref: 'paths/customers_{id}.yaml'
+  '/orders/{orderId}/shipments':
+    $ref: 'paths/orders_{orderId}_shipments.yaml'
+  '/shipments/{id}':
+    $ref: 'paths/shipments_{id}.yaml'
 components:
   securitySchemes:
     main_auth:

@@ -81,6 +81,7 @@ public class DirectFlywayMigrationTest {
         assertTrue(tables.contains("BEER"), "Beer table does not exist");
         assertTrue(tables.contains("BEER_ORDER"), "BeerOrder table does not exist");
         assertTrue(tables.contains("BEER_ORDER_LINE"), "BeerOrderLine table does not exist");
+        assertTrue(tables.contains("BEER_ORDER_SHIPMENT"), "BeerOrderShipment table does not exist");
     }
     
     @Test
@@ -111,6 +112,12 @@ public class DirectFlywayMigrationTest {
                 "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'BEER_ORDER_LINE'"
         );
         assertEquals(7, beerOrderLineColumns.size(), "BeerOrderLine table should have 7 columns");
+
+        // Check BeerOrderShipment table structure
+        List<Map<String, Object>> beerOrderShipmentColumns = jdbcTemplate.queryForList(
+                "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'BEER_ORDER_SHIPMENT'"
+        );
+        assertEquals(8, beerOrderShipmentColumns.size(), "BeerOrderShipment table should have 8 columns");
     }
     
     @Test
@@ -137,5 +144,11 @@ public class DirectFlywayMigrationTest {
                 "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'BEER_ORDER_LINE' AND COLUMN_NAME = 'BEER_ID'"
         );
         assertEquals(1, beerOrderLineColumns2.size(), "BEER_ID column should exist in BEER_ORDER_LINE table");
+
+        // Check if BEER_ORDER_ID column exists in BEER_ORDER_SHIPMENT table
+        List<Map<String, Object>> shipmentColumns = jdbcTemplate.queryForList(
+                "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'BEER_ORDER_SHIPMENT' AND COLUMN_NAME = 'BEER_ORDER_ID'"
+        );
+        assertEquals(1, shipmentColumns.size(), "BEER_ORDER_ID column should exist in BEER_ORDER_SHIPMENT table");
     }
 }

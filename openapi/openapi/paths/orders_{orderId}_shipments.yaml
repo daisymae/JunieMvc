@@ -1,0 +1,60 @@
+parameters:
+  - name: orderId
+    in: path
+    required: true
+    description: Beer order id
+    schema:
+      type: integer
+      format: int32
+get:
+  tags:
+    - Beer Order Shipment
+  summary: List shipments by order
+  operationId: listShipmentsByOrder
+  responses:
+    '200':
+      description: List of shipments
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../components/schemas/BeerOrderShipment.yaml'
+post:
+  tags:
+    - Beer Order Shipment
+  summary: Create a shipment for the given order
+  operationId: createShipment
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            shipmentDate:
+              type: string
+              format: date
+            carrier:
+              type: string
+              maxLength: 100
+            trackingNumber:
+              type: string
+              maxLength: 100
+          required:
+            - shipmentDate
+            - carrier
+            - trackingNumber
+  responses:
+    '201':
+      description: Created shipment
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerOrderShipment.yaml'
+    '404':
+      description: Order not found
+      $ref: ../components/responses/Problem.yaml
+    '409':
+      description: Duplicate tracking number
+      $ref: ../components/responses/Problem.yaml
