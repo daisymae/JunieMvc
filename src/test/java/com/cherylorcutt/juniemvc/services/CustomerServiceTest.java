@@ -43,16 +43,24 @@ class CustomerServiceTest {
     void setUp() {
         customer = Customer.builder()
                 .id(1)
-                .customerName("Test Customer")
+                .name("Test Customer")
                 .email("test@example.com")
-                .phone("123-456-7890")
+                .phoneNumber("123-456-7890")
+                .addressLine1("123 Main St")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
 
         customerDto = CustomerDto.builder()
                 .id(1)
-                .customerName("Test Customer")
+                .name("Test Customer")
                 .email("test@example.com")
-                .phone("123-456-7890")
+                .phoneNumber("123-456-7890")
+                .addressLine1("123 Main St")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
     }
 
@@ -69,7 +77,7 @@ class CustomerServiceTest {
         // then
         assertThat(saved).isNotNull();
         assertThat(saved.getId()).isEqualTo(1);
-        assertThat(saved.getCustomerName()).isEqualTo("Test Customer");
+        assertThat(saved.getName()).isEqualTo("Test Customer");
         verify(customerRepository).save(any(Customer.class));
     }
 
@@ -85,7 +93,7 @@ class CustomerServiceTest {
         // then
         assertThat(found).isPresent();
         assertThat(found.get().getId()).isEqualTo(1);
-        assertThat(found.get().getCustomerName()).isEqualTo("Test Customer");
+        assertThat(found.get().getName()).isEqualTo("Test Customer");
     }
 
     @Test
@@ -129,14 +137,22 @@ class CustomerServiceTest {
         // given
         Customer customer2 = Customer.builder()
                 .id(2)
-                .customerName("Another Customer")
+                .name("Another Customer")
                 .email("another@example.com")
+                .addressLine1("456 Oak Ave")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
         
         CustomerDto customerDto2 = CustomerDto.builder()
                 .id(2)
-                .customerName("Another Customer")
+                .name("Another Customer")
                 .email("another@example.com")
+                .addressLine1("456 Oak Ave")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
 
         when(customerRepository.findAll()).thenReturn(Arrays.asList(customer, customer2));

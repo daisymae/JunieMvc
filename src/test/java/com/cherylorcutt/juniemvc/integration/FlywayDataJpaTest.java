@@ -51,7 +51,7 @@ public class FlywayDataJpaTest {
         List<Map<String, Object>> customerColumns = jdbcTemplate.queryForList(
                 "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'CUSTOMER'"
         );
-        assertEquals(7, customerColumns.size(), "Customer table should have 7 columns");
+        assertEquals(12, customerColumns.size(), "Customer table should have 12 columns");
         
         // Check Beer table structure
         List<Map<String, Object>> beerColumns = jdbcTemplate.queryForList(
@@ -63,12 +63,12 @@ public class FlywayDataJpaTest {
         List<Map<String, Object>> beerOrderColumns = jdbcTemplate.queryForList(
                 "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'BEER_ORDER'"
         );
-        assertEquals(7, beerOrderColumns.size(), "BeerOrder table should have 8 columns");
+        assertEquals(7, beerOrderColumns.size(), "BeerOrder table should have 7 columns");
         
         // Check BeerOrderLine table structure
         List<Map<String, Object>> beerOrderLineColumns = jdbcTemplate.queryForList(
                 "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'BEER_ORDER_LINE'"
         );
-        assertEquals(7, beerOrderLineColumns.size(), "BeerOrderLine table should have 8 columns");
+        assertEquals(7, beerOrderLineColumns.size(), "BeerOrderLine table should have 7 columns");
     }
 }

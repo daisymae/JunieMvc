@@ -30,7 +30,7 @@ class CustomerServiceImpl implements CustomerService {
     @Override
     @Transactional
     public CustomerDto saveCustomer(CustomerDto customerDto) {
-        log.debug("Saving customer: {}", customerDto.getCustomerName());
+        log.debug("Saving customer: {}", customerDto.getName());
         Customer customer = customerMapper.customerDtoToCustomer(customerDto);
         Customer savedCustomer = customerRepository.save(customer);
         return customerMapper.customerToCustomerDto(savedCustomer);
@@ -61,6 +61,28 @@ class CustomerServiceImpl implements CustomerService {
         return customerRepository.findAll().stream()
                 .map(customerMapper::customerToCustomerDto)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional
+    public CustomerDto updateCustomer(CustomerDto customerDto) {
+        Integer id = customerDto.getId();
+        if (id == null) {
+            throw new CustomerNotFoundException("Customer id is required for update");
+        }
+        log.debug("Updating customer with ID: {}", id);
+        Customer existing = customerRepository.findById(id)
+                .orElseThrow(() -> new CustomerNotFoundException(id));
+        existing.setName(customerDto.getName());
+        existing.setEmail(customerDto.getEmail());
+        existing.setPhoneNumber(customerDto.getPhoneNumber());
+        existing.setAddressLine1(customerDto.getAddressLine1());
+        existing.setAddressLine2(customerDto.getAddressLine2());
+        existing.setCity(customerDto.getCity());
+        existing.setState(customerDto.getState());
+        existing.setZipCode(customerDto.getZipCode());
+        Customer saved = customerRepository.save(existing);
+        return customerMapper.customerToCustomerDto(saved);
     }
 
     @Override

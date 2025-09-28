@@ -1,0 +1,72 @@
+title: Customer
+description: Customer resource including contact and address details.
+type: object
+properties:
+  id:
+    type: integer
+    format: int32
+    readOnly: true
+    description: Unique identifier of the customer (assigned by the server).
+    example: 42
+  version:
+    type: integer
+    format: int32
+    readOnly: true
+    description: Version number for optimistic locking.
+    example: 1
+  name:
+    type: string
+    description: Full name of the customer.
+    minLength: 1
+    example: Jane Doe
+  email:
+    type: string
+    format: email
+    description: Email address of the customer.
+    example: jane.doe@example.com
+  phoneNumber:
+    type: string
+    description: Phone number of the customer.
+    example: '+1-555-123-4567'
+  addressLine1:
+    type: string
+    description: Primary street address.
+    minLength: 1
+    example: 123 Main St
+  addressLine2:
+    type: string
+    description: Secondary address information (apt/suite).
+    example: Apt 5B
+  city:
+    type: string
+    description: City name.
+    minLength: 1
+    example: Springfield
+  state:
+    type: string
+    description: State/Province/Region.
+    minLength: 1
+    example: IL
+  zipCode:
+    type: string
+    description: Postal/ZIP code.
+    minLength: 1
+    example: '62704'
+  createdDate:
+    type: string
+    format: date-time
+    readOnly: true
+    description: Timestamp when the customer was created.
+    example: '2025-09-20T15:30:45Z'
+  updateDate:
+    type: string
+    format: date-time
+    readOnly: true
+    description: Timestamp when the customer was last updated.
+    example: '2025-09-21T10:12:00Z'
+required:
+  - name
+  - addressLine1
+  - city
+  - state
+  - zipCode

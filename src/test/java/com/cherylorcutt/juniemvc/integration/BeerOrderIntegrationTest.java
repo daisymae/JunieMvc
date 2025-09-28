@@ -59,11 +59,15 @@ class BeerOrderIntegrationTest {
         customerRepository.deleteAll();
         beerRepository.deleteAll();
 
-        // Create test customer
+        // Create test customer (populate required fields)
         customer = Customer.builder()
-                .customerName("Integration Test Customer")
+                .name("Integration Test Customer")
                 .email("integration@example.com")
-                .phone("555-123-4567")
+                .phoneNumber("555-123-4567")
+                .addressLine1("123 Integration St")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
         customer = customerRepository.save(customer);
 
@@ -242,9 +246,13 @@ class BeerOrderIntegrationTest {
     void createCustomer_ShouldCreateCustomerAndReturnDto() {
         // given
         CustomerDto customerDto = CustomerDto.builder()
-                .customerName("New Integration Customer")
+                .name("New Integration Customer")
                 .email("new-integration@example.com")
-                .phone("555-987-6543")
+                .phoneNumber("555-987-6543")
+                .addressLine1("123 Main St")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
 
         // when
@@ -258,12 +266,12 @@ class BeerOrderIntegrationTest {
         CustomerDto createdCustomer = response.getBody();
         assertThat(createdCustomer).isNotNull();
         assertThat(createdCustomer.getId()).isNotNull();
-        assertThat(createdCustomer.getCustomerName()).isEqualTo("New Integration Customer");
+        assertThat(createdCustomer.getName()).isEqualTo("New Integration Customer");
         assertThat(createdCustomer.getEmail()).isEqualTo("new-integration@example.com");
 
         // Verify customer was saved in database
         Customer savedCustomer = customerRepository.findByEmail("new-integration@example.com").orElse(null);
         assertThat(savedCustomer).isNotNull();
-        assertThat(savedCustomer.getCustomerName()).isEqualTo("New Integration Customer");
+        assertThat(savedCustomer.getName()).isEqualTo("New Integration Customer");
     }
 }

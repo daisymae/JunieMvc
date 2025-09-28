@@ -1,0 +1,84 @@
+parameters:
+  - name: id
+    in: path
+    description: Unique identifier of the customer.
+    required: true
+    schema:
+      type: integer
+      format: int32
+get:
+  tags:
+    - Customer
+  summary: Get customer by id
+  description: Retrieve a customer by its id.
+  operationId: getCustomerById
+  responses:
+    '200':
+      description: Customer found.
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Customer.yaml'
+          examples:
+            sample:
+              value:
+                id: 101
+                version: 1
+                name: Jane Doe
+                email: jane.doe@example.com
+                phoneNumber: '+1-555-123-4567'
+                addressLine1: 123 Main St
+                addressLine2: Apt 5B
+                city: Springfield
+                state: IL
+                zipCode: '62704'
+    '404':
+      description: Customer not found
+      $ref: ../components/responses/Problem.yaml
+put:
+  tags:
+    - Customer
+  summary: Update customer
+  description: Update an existing customer by id.
+  operationId: updateCustomer
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/Customer.yaml'
+        examples:
+          request:
+            value:
+              name: Jane Doe (Updated)
+              email: jane.new@example.com
+              phoneNumber: '+1-555-222-3333'
+              addressLine1: 123 Main St
+              city: Springfield
+              state: IL
+              zipCode: '62704'
+  responses:
+    '200':
+      description: Updated customer.
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Customer.yaml'
+    '400':
+      description: Validation error
+      $ref: ../components/responses/Problem.yaml
+    '404':
+      description: Customer not found
+      $ref: ../components/responses/Problem.yaml
+delete:
+  tags:
+    - Customer
+  summary: Delete customer
+  description: Delete a customer by id.
+  operationId: deleteCustomer
+  responses:
+    '204':
+      description: Successfully deleted (no content).
+    '404':
+      description: Customer not found
+      $ref: ../components/responses/Problem.yaml

@@ -48,11 +48,14 @@ tags:
     description: "Operations for managing beers (CRUD)."
   - name: Beer Order
     description: "Operations for managing beer orders."
+  - name: Customer
+    description: "Operations for managing customers."
 x-tagGroups:
   - name: General
     tags:
       - Beer
       - Beer Order
+      - Customer
 servers:
   - url: https://{tenant}/api/v1
     variables:
@@ -74,6 +77,10 @@ paths:
     $ref: 'paths/orders_customer_{customerId}.yaml'
   '/orders/{id}/cancel':
     $ref: 'paths/orders_{id}_cancel.yaml'
+  '/customers':
+    $ref: 'paths/customers.yaml'
+  '/customers/{id}':
+    $ref: 'paths/customers_{id}.yaml'
 components:
   securitySchemes:
     main_auth:

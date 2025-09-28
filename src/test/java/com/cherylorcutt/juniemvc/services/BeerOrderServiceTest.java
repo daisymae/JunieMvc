@@ -65,8 +65,12 @@ class BeerOrderServiceTest {
     void setUp() {
         customer = Customer.builder()
                 .id(1)
-                .customerName("Test Customer")
+                .name("Test Customer")
                 .email("test@example.com")
+                .addressLine1("123 Main St")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
 
         beer = Beer.builder()

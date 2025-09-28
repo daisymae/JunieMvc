@@ -54,9 +54,13 @@ class CustomerControllerTest {
         // Setup test data
         customerDto = CustomerDto.builder()
                 .id(1)
-                .customerName("Test Customer")
+                .name("Test Customer")
                 .email("test@example.com")
-                .phone("123-456-7890")
+                .phoneNumber("123-456-7890")
+                .addressLine1("123 Main St")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
     }
 
@@ -64,16 +68,24 @@ class CustomerControllerTest {
     void createCustomer_ShouldReturnCreatedCustomer() throws Exception {
         // given
         CustomerDto inputDto = CustomerDto.builder()
-                .customerName("New Customer")
+                .name("New Customer")
                 .email("new@example.com")
-                .phone("987-654-3210")
+                .phoneNumber("987-654-3210")
+                .addressLine1("456 Oak Ave")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
 
         CustomerDto savedDto = CustomerDto.builder()
                 .id(1)
-                .customerName("New Customer")
+                .name("New Customer")
                 .email("new@example.com")
-                .phone("987-654-3210")
+                .phoneNumber("987-654-3210")
+                .addressLine1("456 Oak Ave")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
 
         when(customerService.saveCustomer(any(CustomerDto.class))).thenReturn(savedDto);
@@ -84,9 +96,9 @@ class CustomerControllerTest {
                 .content(objectMapper.writeValueAsString(inputDto)))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id", is(1)))
-                .andExpect(jsonPath("$.customerName", is("New Customer")))
+                .andExpect(jsonPath("$.name", is("New Customer")))
                 .andExpect(jsonPath("$.email", is("new@example.com")))
-                .andExpect(jsonPath("$.phone", is("987-654-3210")));
+                .andExpect(jsonPath("$.phoneNumber", is("987-654-3210")));
 
         verify(customerService).saveCustomer(any(CustomerDto.class));
     }
@@ -95,8 +107,12 @@ class CustomerControllerTest {
     void createCustomer_ShouldReturnBadRequest_WhenValidationFails() throws Exception {
         // given
         CustomerDto invalidDto = CustomerDto.builder()
-                .customerName("")  // Empty name, should fail validation
+                .name("")  // Empty name, should fail validation
                 .email("invalid-email")  // Invalid email format
+                .addressLine1("123 Main St")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
 
         // when/then
@@ -115,9 +131,9 @@ class CustomerControllerTest {
         mockMvc.perform(get("/api/v1/customers/1"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id", is(1)))
-                .andExpect(jsonPath("$.customerName", is("Test Customer")))
+                .andExpect(jsonPath("$.name", is("Test Customer")))
                 .andExpect(jsonPath("$.email", is("test@example.com")))
-                .andExpect(jsonPath("$.phone", is("123-456-7890")));
+                .andExpect(jsonPath("$.phoneNumber", is("123-456-7890")));
 
         verify(customerService).getCustomerById(1);
     }
@@ -139,8 +155,12 @@ class CustomerControllerTest {
         // given
         CustomerDto customer2 = CustomerDto.builder()
                 .id(2)
-                .customerName("Another Customer")
+                .name("Another Customer")
                 .email("another@example.com")
+                .addressLine1("789 Pine Rd")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
 
         when(customerService.getAllCustomers()).thenReturn(Arrays.asList(customerDto, customer2));
@@ -150,9 +170,9 @@ class CustomerControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
                 .andExpect(jsonPath("$[0].id", is(1)))
-                .andExpect(jsonPath("$[0].customerName", is("Test Customer")))
+                .andExpect(jsonPath("$[0].name", is("Test Customer")))
                 .andExpect(jsonPath("$[1].id", is(2)))
-                .andExpect(jsonPath("$[1].customerName", is("Another Customer")));
+                .andExpect(jsonPath("$[1].name", is("Another Customer")));
 
         verify(customerService).getAllCustomers();
     }
@@ -161,16 +181,24 @@ class CustomerControllerTest {
     void updateCustomer_ShouldReturnUpdatedCustomer_WhenCustomerExists() throws Exception {
         // given
         CustomerDto updateDto = CustomerDto.builder()
-                .customerName("Updated Customer")
+                .name("Updated Customer")
                 .email("updated@example.com")
-                .phone("555-555-5555")
+                .phoneNumber("555-555-5555")
+                .addressLine1("123 Main St")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
 
         CustomerDto updatedDto = CustomerDto.builder()
                 .id(1)
-                .customerName("Updated Customer")
+                .name("Updated Customer")
                 .email("updated@example.com")
-                .phone("555-555-5555")
+                .phoneNumber("555-555-5555")
+                .addressLine1("123 Main St")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
 
         when(customerService.getCustomerById(anyInt())).thenReturn(Optional.of(customerDto));
@@ -182,9 +210,9 @@ class CustomerControllerTest {
                 .content(objectMapper.writeValueAsString(updateDto)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id", is(1)))
-                .andExpect(jsonPath("$.customerName", is("Updated Customer")))
+                .andExpect(jsonPath("$.name", is("Updated Customer")))
                 .andExpect(jsonPath("$.email", is("updated@example.com")))
-                .andExpect(jsonPath("$.phone", is("555-555-5555")));
+                .andExpect(jsonPath("$.phoneNumber", is("555-555-5555")));
 
         // No need to verify the exact number of calls
     }
@@ -193,8 +221,12 @@ class CustomerControllerTest {
     void updateCustomer_ShouldReturnNotFound_WhenCustomerDoesNotExist() throws Exception {
         // given
         CustomerDto updateDto = CustomerDto.builder()
-                .customerName("Updated Customer")
+                .name("Updated Customer")
                 .email("updated@example.com")
+                .addressLine1("123 Main St")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
 
         doThrow(new CustomerNotFoundException(1)).when(customerService).getCustomerById(anyInt());

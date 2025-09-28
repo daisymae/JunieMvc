@@ -1,0 +1,89 @@
+get:
+  tags:
+    - Customer
+  summary: List customers
+  description: Retrieve all customers.
+  operationId: listCustomers
+  responses:
+    '200':
+      description: Successful response with all customers.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../components/schemas/Customer.yaml'
+          examples:
+            sample:
+              summary: Example list of customers
+              value:
+                - id: 1
+                  version: 1
+                  name: Jane Doe
+                  email: jane.doe@example.com
+                  phoneNumber: '+1-555-123-4567'
+                  addressLine1: 123 Main St
+                  addressLine2: Apt 5B
+                  city: Springfield
+                  state: IL
+                  zipCode: '62704'
+                - id: 2
+                  version: 1
+                  name: John Smith
+                  email: john.smith@example.com
+                  phoneNumber: '+1-555-987-6543'
+                  addressLine1: 456 Oak Ave
+                  city: Springfield
+                  state: IL
+                  zipCode: '62704'
+    '400':
+      description: Bad request
+      $ref: ../components/responses/Problem.yaml
+post:
+  tags:
+    - Customer
+  summary: Create a customer
+  description: Create a new customer.
+  operationId: createCustomer
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/Customer.yaml'
+        examples:
+          request:
+            summary: Example create payload
+            value:
+              name: Jane Doe
+              email: jane.doe@example.com
+              phoneNumber: '+1-555-123-4567'
+              addressLine1: 123 Main St
+              addressLine2: Apt 5B
+              city: Springfield
+              state: IL
+              zipCode: '62704'
+  responses:
+    '201':
+      description: Created customer.
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Customer.yaml'
+          examples:
+            created:
+              summary: Example created customer
+              value:
+                id: 101
+                version: 1
+                name: Jane Doe
+                email: jane.doe@example.com
+                phoneNumber: '+1-555-123-4567'
+                addressLine1: 123 Main St
+                addressLine2: Apt 5B
+                city: Springfield
+                state: IL
+                zipCode: '62704'
+    '400':
+      description: Validation error
+      $ref: ../components/responses/Problem.yaml

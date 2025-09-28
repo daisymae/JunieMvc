@@ -92,7 +92,7 @@ public class DirectFlywayMigrationTest {
         List<Map<String, Object>> customerColumns = jdbcTemplate.queryForList(
                 "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'CUSTOMER'"
         );
-        assertEquals(7, customerColumns.size(), "Customer table should have 7 columns");
+        assertEquals(12, customerColumns.size(), "Customer table should have 12 columns");
         
         // Check Beer table structure
         List<Map<String, Object>> beerColumns = jdbcTemplate.queryForList(

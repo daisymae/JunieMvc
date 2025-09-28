@@ -31,9 +31,13 @@ class BeerOrderRepositoryTest {
     void setUp() {
         // Create and persist a customer
         customer = Customer.builder()
-                .customerName("Test Customer")
+                .name("Test Customer")
                 .email("test@example.com")
-                .phone("123-456-7890")
+                .phoneNumber("123-456-7890")
+                .addressLine1("123 Main St")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
         entityManager.persist(customer);
 
@@ -80,8 +84,12 @@ class BeerOrderRepositoryTest {
     void findAllByCustomer_ShouldReturnEmptyList_WhenCustomerHasNoOrders() {
         // given
         Customer newCustomer = Customer.builder()
-                .customerName("New Customer")
+                .name("New Customer")
                 .email("new@example.com")
+                .addressLine1("456 Oak Ave")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
         entityManager.persist(newCustomer);
         entityManager.flush();

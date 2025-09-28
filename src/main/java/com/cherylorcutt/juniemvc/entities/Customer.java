@@ -2,10 +2,8 @@ package com.cherylorcutt.juniemvc.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
+import lombok.experimental.SuperBuilder;
 
-import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -13,38 +11,36 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+@SuperBuilder
 @Entity
 @ToString(exclude = "beerOrders")
-@EqualsAndHashCode(of = "id")
-public class Customer {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
-
-    @Version
-    private Integer version;
+public class Customer extends BaseEntity {
 
     @Column(nullable = false)
-    private String customerName;
-    
-    @Column(unique = true)
+    private String name;
+
     private String email;
-    
-    private String phone;
+
+    private String phoneNumber;
+
+    @Column(nullable = false)
+    private String addressLine1;
+
+    private String addressLine2;
+
+    @Column(nullable = false)
+    private String city;
+
+    @Column(nullable = false)
+    private String state;
+
+    @Column(nullable = false)
+    private String zipCode;
 
     @OneToMany(mappedBy = "customer", fetch = FetchType.LAZY)
     @Builder.Default
     private Set<BeerOrder> beerOrders = new HashSet<>();
 
-    @CreationTimestamp
-    @Column(updatable = false)
-    private LocalDateTime createdDate;
-
-    @UpdateTimestamp
-    private LocalDateTime updateDate;
-    
     // Helper method to manage bidirectional relationship
     public void addBeerOrder(BeerOrder beerOrder) {
         beerOrders.add(beerOrder);

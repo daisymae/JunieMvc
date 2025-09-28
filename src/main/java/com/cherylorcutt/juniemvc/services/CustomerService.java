@@ -10,5 +10,6 @@ public interface CustomerService {
     Optional<CustomerDto> getCustomerById(Integer id);
     Optional<CustomerDto> getCustomerByEmail(String email);
     List<CustomerDto> getAllCustomers();
+    CustomerDto updateCustomer(CustomerDto customerDto);
     boolean deleteCustomerById(Integer id);
 }

@@ -23,9 +23,13 @@ class CustomerRepositoryTest {
     void findByEmail_ShouldReturnCustomer_WhenEmailExists() {
         // given
         Customer customer = Customer.builder()
-                .customerName("Test Customer")
+                .name("Test Customer")
                 .email("test@example.com")
-                .phone("123-456-7890")
+                .phoneNumber("123-456-7890")
+                .addressLine1("123 Main St")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
         entityManager.persist(customer);
         entityManager.flush();
@@ -35,9 +39,9 @@ class CustomerRepositoryTest {
 
         // then
         assertThat(found).isPresent();
-        assertThat(found.get().getCustomerName()).isEqualTo("Test Customer");
+        assertThat(found.get().getName()).isEqualTo("Test Customer");
         assertThat(found.get().getEmail()).isEqualTo("test@example.com");
-        assertThat(found.get().getPhone()).isEqualTo("123-456-7890");
+        assertThat(found.get().getPhoneNumber()).isEqualTo("123-456-7890");
     }
 
     @Test
@@ -53,9 +57,13 @@ class CustomerRepositoryTest {
     void save_ShouldPersistCustomer() {
         // given
         Customer customer = Customer.builder()
-                .customerName("New Customer")
+                .name("New Customer")
                 .email("new@example.com")
-                .phone("987-654-3210")
+                .phoneNumber("987-654-3210")
+                .addressLine1("456 Oak Ave")
+                .city("Springfield")
+                .state("IL")
+                .zipCode("62704")
                 .build();
 
         // when
@@ -63,13 +71,13 @@ class CustomerRepositoryTest {
 
         // then
         assertThat(saved.getId()).isNotNull();
-        assertThat(saved.getCustomerName()).isEqualTo("New Customer");
+        assertThat(saved.getName()).isEqualTo("New Customer");
         assertThat(saved.getEmail()).isEqualTo("new@example.com");
-        assertThat(saved.getPhone()).isEqualTo("987-654-3210");
+        assertThat(saved.getPhoneNumber()).isEqualTo("987-654-3210");
         
         // verify it's in the database
         Customer found = entityManager.find(Customer.class, saved.getId());
         assertThat(found).isNotNull();
-        assertThat(found.getCustomerName()).isEqualTo("New Customer");
+        assertThat(found.getName()).isEqualTo("New Customer");
     }
 }
