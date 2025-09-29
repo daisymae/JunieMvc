@@ -36,14 +36,15 @@ public interface BeerService {
     List<BeerDto> getAllBeers();
 
     /**
-     * Paged list of beers with optional name filter.
-     * If beerName is null/blank, returns all beers; otherwise filters by name containing (case-insensitive).
+     * Paged list of beers with optional filters.
+     * If filters are null/blank, returns all beers; otherwise applies the provided filters as a conjunction.
      *
-     * @param beerName optional name filter
+     * @param beerName optional name filter (contains, case-insensitive)
+     * @param beerStyle optional style filter (contains, case-insensitive)
      * @param pageable Spring Data pageable (page, size, sort)
      * @return a page of BeerDto
      */
-    Page<BeerDto> listBeers(String beerName, Pageable pageable);
+    Page<BeerDto> listBeers(String beerName, String beerStyle, Pageable pageable);
 
     /**
      * Delete a beer by its ID

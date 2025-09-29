@@ -166,7 +166,7 @@ class BeerControllerTest {
         // Given
         org.springframework.data.domain.PageImpl<BeerDto> page = new org.springframework.data.domain.PageImpl<>(testBeerDtos,
                 org.springframework.data.domain.PageRequest.of(0, 10), testBeerDtos.size());
-        given(beerService.listBeers(org.mockito.ArgumentMatchers.isNull(), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class)))
+        given(beerService.listBeers(org.mockito.ArgumentMatchers.isNull(), org.mockito.ArgumentMatchers.isNull(), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class)))
                 .willReturn(page);
 
         // When/Then
@@ -181,7 +181,7 @@ class BeerControllerTest {
                 .andExpect(jsonPath("$.size", is(10)))
                 .andExpect(jsonPath("$.number", is(0)));
 
-        verify(beerService).listBeers(org.mockito.ArgumentMatchers.isNull(), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class));
+        verify(beerService).listBeers(org.mockito.ArgumentMatchers.isNull(), org.mockito.ArgumentMatchers.isNull(), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class));
     }
 
     @Test
@@ -190,7 +190,7 @@ class BeerControllerTest {
         List<BeerDto> filtered = java.util.List.of(testBeerDto);
         org.springframework.data.domain.PageImpl<BeerDto> page = new org.springframework.data.domain.PageImpl<>(filtered,
                 org.springframework.data.domain.PageRequest.of(0, 5), filtered.size());
-        given(beerService.listBeers(org.mockito.ArgumentMatchers.eq("Test"), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class)))
+        given(beerService.listBeers(org.mockito.ArgumentMatchers.eq("Test"), org.mockito.ArgumentMatchers.isNull(), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class)))
                 .willReturn(page);
 
         // When/Then
@@ -203,7 +203,53 @@ class BeerControllerTest {
                 .andExpect(jsonPath("$.content[0].beerName", is("Test Beer")))
                 .andExpect(jsonPath("$.totalElements", is(1)));
 
-        verify(beerService).listBeers(org.mockito.ArgumentMatchers.eq("Test"), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class));
+        verify(beerService).listBeers(org.mockito.ArgumentMatchers.eq("Test"), org.mockito.ArgumentMatchers.isNull(), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class));
+    }
+
+    @Test
+    void testGetAllBeersPaged_WithStyleFilter() throws Exception {
+        // Given
+        java.util.List<BeerDto> filtered = java.util.List.of(testBeerDto);
+        org.springframework.data.domain.PageImpl<BeerDto> page = new org.springframework.data.domain.PageImpl<>(filtered,
+                org.springframework.data.domain.PageRequest.of(0, 5), filtered.size());
+        org.mockito.BDDMockito.given(beerService.listBeers(org.mockito.ArgumentMatchers.isNull(), org.mockito.ArgumentMatchers.eq("IPA"), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class)))
+                .willReturn(page);
+
+        // When/Then
+        mockMvc.perform(get("/api/v1/beers")
+                        .param("beerStyle", "IPA")
+                        .param("page", "0")
+                        .param("size", "5"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content", org.hamcrest.Matchers.hasSize(1)))
+                .andExpect(jsonPath("$.content[0].beerStyle", org.hamcrest.Matchers.is("IPA")))
+                .andExpect(jsonPath("$.totalElements", org.hamcrest.Matchers.is(1)));
+
+        org.mockito.Mockito.verify(beerService).listBeers(org.mockito.ArgumentMatchers.isNull(), org.mockito.ArgumentMatchers.eq("IPA"), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class));
+    }
+
+    @Test
+    void testGetAllBeersPaged_WithNameAndStyleFilters() throws Exception {
+        // Given
+        java.util.List<BeerDto> filtered = java.util.List.of(testBeerDto);
+        org.springframework.data.domain.PageImpl<BeerDto> page = new org.springframework.data.domain.PageImpl<>(filtered,
+                org.springframework.data.domain.PageRequest.of(0, 5), filtered.size());
+        org.mockito.BDDMockito.given(beerService.listBeers(org.mockito.ArgumentMatchers.eq("Test"), org.mockito.ArgumentMatchers.eq("IPA"), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class)))
+                .willReturn(page);
+
+        // When/Then
+        mockMvc.perform(get("/api/v1/beers")
+                        .param("beerName", "Test")
+                        .param("beerStyle", "IPA")
+                        .param("page", "0")
+                        .param("size", "5"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content", org.hamcrest.Matchers.hasSize(1)))
+                .andExpect(jsonPath("$.content[0].beerName", org.hamcrest.Matchers.is("Test Beer")))
+                .andExpect(jsonPath("$.content[0].beerStyle", org.hamcrest.Matchers.is("IPA")))
+                .andExpect(jsonPath("$.totalElements", org.hamcrest.Matchers.is(1)));
+
+        org.mockito.Mockito.verify(beerService).listBeers(org.mockito.ArgumentMatchers.eq("Test"), org.mockito.ArgumentMatchers.eq("IPA"), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class));
     }
 
     @Test

@@ -63,8 +63,9 @@ public class BeerController {
     @GetMapping
     public org.springframework.data.domain.Page<BeerDto> getAllBeers(
             @RequestParam(name = "beerName", required = false) String beerName,
+            @RequestParam(name = "beerStyle", required = false) String beerStyle,
             org.springframework.data.domain.Pageable pageable) {
-        return beerService.listBeers(beerName, pageable);
+        return beerService.listBeers(beerName, beerStyle, pageable);
     }
 
     /**

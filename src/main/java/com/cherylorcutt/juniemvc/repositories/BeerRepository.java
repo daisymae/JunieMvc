@@ -12,4 +12,8 @@ public interface BeerRepository extends JpaRepository<Beer, Integer> {
     // The generic types are: <Entity type, ID type>
 
     Page<Beer> findAllByBeerNameContainingIgnoreCase(String beerName, Pageable pageable);
+
+    Page<Beer> findAllByBeerStyleContainingIgnoreCase(String beerStyle, Pageable pageable);
+
+    Page<Beer> findAllByBeerNameContainingIgnoreCaseAndBeerStyleContainingIgnoreCase(String beerName, String beerStyle, Pageable pageable);
 }

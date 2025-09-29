@@ -11,6 +11,12 @@ get:
       description: Optional filter by beer name (contains, case-insensitive)
       schema:
         type: string
+    - name: beerStyle
+      in: query
+      required: false
+      description: Optional filter by beer style (contains, case-insensitive)
+      schema:
+        type: string
     - name: page
       in: query
       required: false

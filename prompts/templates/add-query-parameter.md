@@ -1,5 +1,5 @@
 # Placeholders Definitions.
-The following key value pairs are used to replace plaeholders in the prompt. Format variable defines the variable name and
+The following key value pairs are used to replace placeholders in the prompt. Format variable defines the variable name and
 value defines the value to replace the placeholder with. Defined as `variable name` = `value` pairs in the following list:
 
 * controller_name = `FooController`

@@ -279,7 +279,7 @@ class BeerServiceTest {
         when(beerMapper.beerToBeerDto(entities.get(1))).thenReturn(testBeerDtos.get(1));
 
         // When
-        org.springframework.data.domain.Page<BeerDto> result = beerService.listBeers(null, pageable);
+        org.springframework.data.domain.Page<BeerDto> result = beerService.listBeers(null, null, pageable);
 
         // Then
         assertThat(result).isNotNull();
@@ -290,7 +290,7 @@ class BeerServiceTest {
     }
 
     @Test
-    void testListBeers_WithFilter_ReturnsPage() {
+    void testListBeers_WithNameFilter_ReturnsPage() {
         // Given
         org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(0, 5);
         java.util.List<Beer> entities = java.util.List.of(testBeer);
@@ -299,12 +299,51 @@ class BeerServiceTest {
         when(beerMapper.beerToBeerDto(testBeer)).thenReturn(testBeerDto);
 
         // When
-        org.springframework.data.domain.Page<BeerDto> result = beerService.listBeers("Test", pageable);
+        org.springframework.data.domain.Page<BeerDto> result = beerService.listBeers("Test", null, pageable);
 
         // Then
         assertThat(result).isNotNull();
         assertThat(result.getTotalElements()).isEqualTo(1);
         assertThat(result.getContent().get(0).getBeerName()).isEqualTo("Test Beer");
         verify(beerRepository).findAllByBeerNameContainingIgnoreCase("Test", pageable);
+    }
+    
+    @Test
+    void testListBeers_WithStyleFilter_ReturnsPage() {
+        // Given
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(0, 5);
+        java.util.List<Beer> entities = java.util.List.of(testBeer);
+        org.springframework.data.domain.Page<Beer> pageEntities = new org.springframework.data.domain.PageImpl<>(entities, pageable, entities.size());
+        when(beerRepository.findAllByBeerStyleContainingIgnoreCase("IPA", pageable)).thenReturn(pageEntities);
+        when(beerMapper.beerToBeerDto(testBeer)).thenReturn(testBeerDto);
+
+        // When
+        org.springframework.data.domain.Page<BeerDto> result = beerService.listBeers(null, "IPA", pageable);
+
+        // Then
+        assertThat(result).isNotNull();
+        assertThat(result.getTotalElements()).isEqualTo(1);
+        assertThat(result.getContent().get(0).getBeerStyle()).isEqualTo("IPA");
+        verify(beerRepository).findAllByBeerStyleContainingIgnoreCase("IPA", pageable);
+    }
+
+    @Test
+    void testListBeers_WithNameAndStyleFilters_ReturnsPage() {
+        // Given
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(0, 5);
+        java.util.List<Beer> entities = java.util.List.of(testBeer);
+        org.springframework.data.domain.Page<Beer> pageEntities = new org.springframework.data.domain.PageImpl<>(entities, pageable, entities.size());
+        when(beerRepository.findAllByBeerNameContainingIgnoreCaseAndBeerStyleContainingIgnoreCase("Test", "IPA", pageable)).thenReturn(pageEntities);
+        when(beerMapper.beerToBeerDto(testBeer)).thenReturn(testBeerDto);
+
+        // When
+        org.springframework.data.domain.Page<BeerDto> result = beerService.listBeers("Test", "IPA", pageable);
+
+        // Then
+        assertThat(result).isNotNull();
+        assertThat(result.getTotalElements()).isEqualTo(1);
+        assertThat(result.getContent().get(0).getBeerName()).isEqualTo("Test Beer");
+        assertThat(result.getContent().get(0).getBeerStyle()).isEqualTo("IPA");
+        verify(beerRepository).findAllByBeerNameContainingIgnoreCaseAndBeerStyleContainingIgnoreCase("Test", "IPA", pageable);
     }
 }
