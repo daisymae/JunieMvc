@@ -54,13 +54,17 @@ public class BeerController {
     }
 
     /**
-     * Get all beers
-     * 
-     * @return a list of all beer DTOs with HTTP status 200 (OK)
+     * Get beers with optional filtering and pagination.
+     *
+     * @param beerName optional filter by beer name (contains, case-insensitive)
+     * @param pageable Spring Data pagination parameters (page, size, sort)
+     * @return a page of beer DTOs
      */
     @GetMapping
-    public List<BeerDto> getAllBeers() {
-        return beerService.getAllBeers();
+    public org.springframework.data.domain.Page<BeerDto> getAllBeers(
+            @RequestParam(name = "beerName", required = false) String beerName,
+            org.springframework.data.domain.Pageable pageable) {
+        return beerService.listBeers(beerName, pageable);
     }
 
     /**

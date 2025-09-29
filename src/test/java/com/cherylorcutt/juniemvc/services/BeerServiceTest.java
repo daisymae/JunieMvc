@@ -267,4 +267,44 @@ class BeerServiceTest {
         verify(beerRepository).existsById(999);
         verify(beerRepository, never()).deleteById(anyInt());
     }
+
+    @Test
+    void testListBeers_NoFilter_ReturnsPage() {
+        // Given
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(0, 10);
+        java.util.List<Beer> entities = testBeers;
+        org.springframework.data.domain.Page<Beer> pageEntities = new org.springframework.data.domain.PageImpl<>(entities, pageable, entities.size());
+        when(beerRepository.findAll(pageable)).thenReturn(pageEntities);
+        when(beerMapper.beerToBeerDto(entities.get(0))).thenReturn(testBeerDtos.get(0));
+        when(beerMapper.beerToBeerDto(entities.get(1))).thenReturn(testBeerDtos.get(1));
+
+        // When
+        org.springframework.data.domain.Page<BeerDto> result = beerService.listBeers(null, pageable);
+
+        // Then
+        assertThat(result).isNotNull();
+        assertThat(result.getTotalElements()).isEqualTo(2);
+        assertThat(result.getContent().get(0).getBeerName()).isEqualTo("Test Beer");
+        assertThat(result.getContent().get(1).getBeerName()).isEqualTo("Another Beer");
+        verify(beerRepository).findAll(pageable);
+    }
+
+    @Test
+    void testListBeers_WithFilter_ReturnsPage() {
+        // Given
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(0, 5);
+        java.util.List<Beer> entities = java.util.List.of(testBeer);
+        org.springframework.data.domain.Page<Beer> pageEntities = new org.springframework.data.domain.PageImpl<>(entities, pageable, entities.size());
+        when(beerRepository.findAllByBeerNameContainingIgnoreCase("Test", pageable)).thenReturn(pageEntities);
+        when(beerMapper.beerToBeerDto(testBeer)).thenReturn(testBeerDto);
+
+        // When
+        org.springframework.data.domain.Page<BeerDto> result = beerService.listBeers("Test", pageable);
+
+        // Then
+        assertThat(result).isNotNull();
+        assertThat(result.getTotalElements()).isEqualTo(1);
+        assertThat(result.getContent().get(0).getBeerName()).isEqualTo("Test Beer");
+        verify(beerRepository).findAllByBeerNameContainingIgnoreCase("Test", pageable);
+    }
 }

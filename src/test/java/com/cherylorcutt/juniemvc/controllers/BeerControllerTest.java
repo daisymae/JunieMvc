@@ -162,20 +162,48 @@ class BeerControllerTest {
     }
 
     @Test
-    void testGetAllBeers() throws Exception {
+    void testGetAllBeersPaged_NoFilter() throws Exception {
         // Given
-        given(beerService.getAllBeers()).willReturn(testBeerDtos);
+        org.springframework.data.domain.PageImpl<BeerDto> page = new org.springframework.data.domain.PageImpl<>(testBeerDtos,
+                org.springframework.data.domain.PageRequest.of(0, 10), testBeerDtos.size());
+        given(beerService.listBeers(org.mockito.ArgumentMatchers.isNull(), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class)))
+                .willReturn(page);
 
         // When/Then
-        mockMvc.perform(get("/api/v1/beers"))
+        mockMvc.perform(get("/api/v1/beers")
+                        .param("page", "0")
+                        .param("size", "10"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$[0].id", is(1)))
-                .andExpect(jsonPath("$[0].beerName", is("Test Beer")))
-                .andExpect(jsonPath("$[1].id", is(2)))
-                .andExpect(jsonPath("$[1].beerName", is("Another Beer")));
+                .andExpect(jsonPath("$.content", hasSize(2)))
+                .andExpect(jsonPath("$.content[0].id", is(1)))
+                .andExpect(jsonPath("$.content[0].beerName", is("Test Beer")))
+                .andExpect(jsonPath("$.totalElements", is(2)))
+                .andExpect(jsonPath("$.size", is(10)))
+                .andExpect(jsonPath("$.number", is(0)));
 
-        verify(beerService).getAllBeers();
+        verify(beerService).listBeers(org.mockito.ArgumentMatchers.isNull(), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class));
+    }
+
+    @Test
+    void testGetAllBeersPaged_WithNameFilter() throws Exception {
+        // Given
+        List<BeerDto> filtered = java.util.List.of(testBeerDto);
+        org.springframework.data.domain.PageImpl<BeerDto> page = new org.springframework.data.domain.PageImpl<>(filtered,
+                org.springframework.data.domain.PageRequest.of(0, 5), filtered.size());
+        given(beerService.listBeers(org.mockito.ArgumentMatchers.eq("Test"), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class)))
+                .willReturn(page);
+
+        // When/Then
+        mockMvc.perform(get("/api/v1/beers")
+                        .param("beerName", "Test")
+                        .param("page", "0")
+                        .param("size", "5"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content", hasSize(1)))
+                .andExpect(jsonPath("$.content[0].beerName", is("Test Beer")))
+                .andExpect(jsonPath("$.totalElements", is(1)));
+
+        verify(beerService).listBeers(org.mockito.ArgumentMatchers.eq("Test"), org.mockito.ArgumentMatchers.any(org.springframework.data.domain.Pageable.class));
     }
 
     @Test

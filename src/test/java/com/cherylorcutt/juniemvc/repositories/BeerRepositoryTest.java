@@ -126,4 +126,43 @@ class BeerRepositoryTest {
         // Then
         assertThat(foundBeer).isEmpty();
     }
+
+    @Test
+    void testFindAllByBeerNameContainingIgnoreCase_WithPageable() {
+        // Given
+        Beer beer1 = Beer.builder()
+                .beerName("Test Beer")
+                .beerStyle("IPA")
+                .upc("111111")
+                .price(new java.math.BigDecimal("9.99"))
+                .quantityOnHand(10)
+                .build();
+        Beer beer2 = Beer.builder()
+                .beerName("Another Beer")
+                .beerStyle("Stout")
+                .upc("222222")
+                .price(new java.math.BigDecimal("8.99"))
+                .quantityOnHand(20)
+                .build();
+        Beer beer3 = Beer.builder()
+                .beerName("Soda Pop")
+                .beerStyle("NA")
+                .upc("333333")
+                .price(new java.math.BigDecimal("1.99"))
+                .quantityOnHand(30)
+                .build();
+
+        beerRepository.save(beer1);
+        beerRepository.save(beer2);
+        beerRepository.save(beer3);
+
+        // When
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(0, 10);
+        org.springframework.data.domain.Page<Beer> page = beerRepository.findAllByBeerNameContainingIgnoreCase("beer", pageable);
+
+        // Then
+        assertThat(page).isNotNull();
+        assertThat(page.getTotalElements()).isGreaterThanOrEqualTo(2);
+        assertThat(page.getContent()).allMatch(b -> b.getBeerName().toLowerCase().contains("beer"));
+    }
 }

@@ -2,35 +2,91 @@ get:
   tags:
     - Beer
   summary: List beers
-  description: Retrieve all beers.
+  description: Retrieve beers with optional filtering and pagination.
   operationId: listBeers
+  parameters:
+    - name: beerName
+      in: query
+      required: false
+      description: Optional filter by beer name (contains, case-insensitive)
+      schema:
+        type: string
+    - name: page
+      in: query
+      required: false
+      description: Page index (0-based). Defaults to 0.
+      schema:
+        type: integer
+        format: int32
+        minimum: 0
+    - name: size
+      in: query
+      required: false
+      description: Page size. Defaults to 20.
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
   responses:
     '200':
-      description: Successful response with all beers.
+      description: Successful response with a page of beers.
       content:
         application/json:
           schema:
-            type: array
-            items:
-              $ref: '../components/schemas/Beer.yaml'
+            type: object
+            properties:
+              content:
+                type: array
+                items:
+                  $ref: '../components/schemas/Beer.yaml'
+              totalElements:
+                type: integer
+                format: int64
+              totalPages:
+                type: integer
+                format: int32
+              size:
+                type: integer
+                format: int32
+              number:
+                type: integer
+                format: int32
+              first:
+                type: boolean
+              last:
+                type: boolean
+              numberOfElements:
+                type: integer
+                format: int32
+              empty:
+                type: boolean
           examples:
             sample:
-              summary: Example list of beers
+              summary: Example page of beers
               value:
-                - id: 1
-                  version: 1
-                  beerName: Hoppy Trails IPA
-                  beerStyle: IPA
-                  upc: '012345678905'
-                  price: 9.99
-                  quantityOnHand: 24
-                - id: 2
-                  version: 4
-                  beerName: Dark Matter Stout
-                  beerStyle: STOUT
-                  upc: '098765432109'
-                  price: 11.49
-                  quantityOnHand: 8
+                content:
+                  - id: 1
+                    version: 1
+                    beerName: Hoppy Trails IPA
+                    beerStyle: IPA
+                    upc: '012345678905'
+                    price: 9.99
+                    quantityOnHand: 24
+                  - id: 2
+                    version: 4
+                    beerName: Dark Matter Stout
+                    beerStyle: STOUT
+                    upc: '098765432109'
+                    price: 11.49
+                    quantityOnHand: 8
+                totalElements: 2
+                totalPages: 1
+                size: 20
+                number: 0
+                first: true
+                last: true
+                numberOfElements: 2
+                empty: false
     '400':
       description: Bad request
       $ref: ../components/responses/Problem.yaml

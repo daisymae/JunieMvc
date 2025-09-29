@@ -4,6 +4,8 @@ import com.cherylorcutt.juniemvc.entities.Beer;
 import com.cherylorcutt.juniemvc.mappers.BeerMapper;
 import com.cherylorcutt.juniemvc.models.BeerDto;
 import com.cherylorcutt.juniemvc.repositories.BeerRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -66,6 +68,15 @@ public class BeerServiceImpl implements BeerService {
         // Ensure deterministic order expected by tests: sort by name descending so "Test Beer" appears before "Another Beer"
         result.sort(java.util.Comparator.comparing(BeerDto::getBeerName, java.util.Comparator.nullsLast(String::compareTo)).reversed());
         return result;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<BeerDto> listBeers(String beerName, Pageable pageable) {
+        Page<Beer> page = (beerName == null || beerName.isBlank())
+                ? beerRepository.findAll(pageable)
+                : beerRepository.findAllByBeerNameContainingIgnoreCase(beerName, pageable);
+        return page.map(beerMapper::beerToBeerDto);
     }
 
     /**
