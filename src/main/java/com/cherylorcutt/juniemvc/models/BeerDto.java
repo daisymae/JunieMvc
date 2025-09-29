@@ -33,6 +33,9 @@ public class BeerDto extends BaseEntityDto {
     @NotBlank(message = "UPC is required")
     private String upc;
     
+    // Optional human-readable description of the beer
+    private String description;
+    
     @NotNull(message = "Price is required")
     @Positive(message = "Price must be positive")
     private BigDecimal price;

@@ -15,15 +15,7 @@ public interface BeerOrderLineMapper {
     @Mapping(target = "beerStyle", source = "beer.beerStyle")
     @Mapping(target = "upc", source = "beer.upc")
     BeerOrderLineDto beerOrderLineToBeerOrderLineDto(BeerOrderLine beerOrderLine);
-    
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "version", ignore = true)
-    @Mapping(target = "createdDate", ignore = true)
-    @Mapping(target = "updateDate", ignore = true)
-    @Mapping(target = "beerOrder", ignore = true)
-    @Mapping(target = "beer", source = "beer")
-    BeerOrderLine beerOrderLineDtoToBeerOrderLine(BeerOrderLineDto beerOrderLineDto, Beer beer);
-    
+
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "version", ignore = true)
     @Mapping(target = "createdDate", ignore = true)

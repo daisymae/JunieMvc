@@ -29,6 +29,10 @@ properties:
     description: Universal Product Code (UPC) barcode string used to identify the product.
     minLength: 1
     example: '012345678905'
+  description:
+    type: string
+    description: Human-readable description of the beer.
+    example: A bright, citrus-forward IPA with notes of pine.
   price:
     type: number
     format: double

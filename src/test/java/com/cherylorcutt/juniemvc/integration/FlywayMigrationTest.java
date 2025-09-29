@@ -87,7 +87,7 @@ class FlywayMigrationTest {
         List<Map<String, Object>> beerColumns = jdbcTemplate.queryForList(
                 "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'BEER'"
         );
-        assertEquals(9, beerColumns.size(), "Beer table should have 9 columns");
+        assertEquals(10, beerColumns.size(), "Beer table should have 10 columns");
         
         // Check BeerOrder table structure
         List<Map<String, Object>> beerOrderColumns = jdbcTemplate.queryForList(
