@@ -77,3 +77,30 @@ delete:
     '404':
       description: Beer not found
       $ref: ../components/responses/Problem.yaml
+patch:
+  tags:
+    - Beer
+  summary: Partially update beer
+  description: Apply a partial update to an existing beer by id. Only provided fields are modified.
+  operationId: patchBeer
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/BeerPatch.yaml'
+        examples:
+          request:
+            value:
+              beerName: Hoppy Trails IPA (Limited)
+              quantityOnHand: 42
+  responses:
+    '200':
+      description: Patched beer.
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Beer.yaml'
+    '404':
+      description: Beer not found
+      $ref: ../components/responses/Problem.yaml

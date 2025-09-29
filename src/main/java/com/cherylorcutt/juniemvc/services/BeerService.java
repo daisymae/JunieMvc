@@ -1,6 +1,7 @@
 package com.cherylorcutt.juniemvc.services;
 
 import com.cherylorcutt.juniemvc.models.BeerDto;
+import com.cherylorcutt.juniemvc.models.BeerPatchDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -45,6 +46,15 @@ public interface BeerService {
      * @return a page of BeerDto
      */
     Page<BeerDto> listBeers(String beerName, String beerStyle, Pageable pageable);
+
+    /**
+     * Apply a partial update to an existing beer using non-null values from the patch DTO.
+     *
+     * @param id beer id to patch
+     * @param patchDto partial fields to update (nulls ignored)
+     * @return the updated BeerDto
+     */
+    BeerDto patchBeer(Integer id, BeerPatchDto patchDto);
 
     /**
      * Delete a beer by its ID

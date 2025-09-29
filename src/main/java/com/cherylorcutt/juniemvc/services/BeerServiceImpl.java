@@ -100,4 +100,15 @@ public class BeerServiceImpl implements BeerService {
         }
         return false;
     }
+
+    @Override
+    @Transactional
+    public BeerDto patchBeer(Integer id, com.cherylorcutt.juniemvc.models.BeerPatchDto patchDto) {
+        // Load existing entity (controller ensures existence before calling, but double-check for safety)
+        Beer beer = beerRepository.findById(id).orElseThrow(() -> new java.util.NoSuchElementException("Beer not found: " + id));
+        // Apply partial updates (nulls ignored)
+        beerMapper.updateBeerFromPatch(patchDto, beer);
+        Beer saved = beerRepository.save(beer);
+        return beerMapper.beerToBeerDto(saved);
+    }
 }

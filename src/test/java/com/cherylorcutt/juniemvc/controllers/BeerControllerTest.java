@@ -364,4 +364,43 @@ class BeerControllerTest {
 
         verify(beerService).deleteBeerById(999);
     }
+
+    @Test
+    void testPatchBeer_Success() throws Exception {
+        // Given existing beer
+        given(beerService.getBeerById(1)).willReturn(Optional.of(testBeerDto));
+        BeerDto patched = BeerDto.builder()
+                .id(1)
+                .beerName("Patched Name")
+                .beerStyle("IPA")
+                .upc("123456")
+                .price(new java.math.BigDecimal("12.99"))
+                .quantityOnHand(120)
+                .build();
+        given(beerService.patchBeer(Mockito.eq(1), Mockito.any(com.cherylorcutt.juniemvc.models.BeerPatchDto.class)))
+                .willReturn(patched);
+
+        String patchJson = "{\n  \"beerName\": \"Patched Name\",\n  \"quantityOnHand\": 120\n}";
+
+        // When/Then
+        mockMvc.perform(patch("/api/v1/beers/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(patchJson))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id", is(1)))
+                .andExpect(jsonPath("$.beerName", is("Patched Name")))
+                .andExpect(jsonPath("$.quantityOnHand", is(120)));
+    }
+
+    @Test
+    void testPatchBeer_NotFound() throws Exception {
+        given(beerService.getBeerById(999)).willReturn(Optional.empty());
+
+        String patchJson = "{\n  \"beerName\": \"Nope\"\n}";
+
+        mockMvc.perform(patch("/api/v1/beers/999")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(patchJson))
+                .andExpect(status().isNotFound());
+    }
 }

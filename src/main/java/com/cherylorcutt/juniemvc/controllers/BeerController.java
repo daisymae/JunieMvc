@@ -102,4 +102,21 @@ public class BeerController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    /**
+     * Partially update an existing beer using only provided non-null fields.
+     *
+     * @param id the beer ID
+     * @param patchDto partial fields to update (no validation; nulls ignored)
+     * @return the updated beer DTO if found, or 404 if not found
+     */
+    @PatchMapping("/{id}")
+    public ResponseEntity<BeerDto> patchBeer(@PathVariable Integer id, @RequestBody com.cherylorcutt.juniemvc.models.BeerPatchDto patchDto) {
+        Optional<BeerDto> existingBeer = beerService.getBeerById(id);
+        if (existingBeer.isPresent()) {
+            BeerDto updated = beerService.patchBeer(id, patchDto);
+            return ResponseEntity.ok(updated);
+        }
+        return ResponseEntity.notFound().build();
+    }
 }

@@ -1,0 +1,29 @@
+title: BeerPatch
+description: Partial update payload for Beer. All properties are optional; only provided fields will be updated.
+type: object
+properties:
+  beerName:
+    type: string
+    description: Human-friendly name of the beer.
+  beerStyle:
+    type: string
+    description: Style of the beer such as ALE, PALE ALE, IPA, STOUT, LAGER.
+  upc:
+    type: string
+    description: Universal Product Code (UPC) barcode string used to identify the product.
+  description:
+    type: string
+    description: Human-readable description of the beer.
+  price:
+    type: number
+    format: double
+    description: Unit price of the beer.
+    minimum: 0.01
+  quantityOnHand:
+    type: integer
+    format: int32
+    description: Available inventory on hand.
+    minimum: 0
+example:
+  beerName: New Seasonal Name
+  quantityOnHand: 120

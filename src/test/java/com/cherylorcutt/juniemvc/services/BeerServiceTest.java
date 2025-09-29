@@ -346,4 +346,54 @@ class BeerServiceTest {
         assertThat(result.getContent().get(0).getBeerStyle()).isEqualTo("IPA");
         verify(beerRepository).findAllByBeerNameContainingIgnoreCaseAndBeerStyleContainingIgnoreCase("Test", "IPA", pageable);
     }
+
+    @Test
+    void testPatchBeer_UpdatesOnlyProvidedFields() {
+        // Given existing entity
+        Beer existing = Beer.builder()
+                .id(1)
+                .beerName("Old Name")
+                .beerStyle("IPA")
+                .upc("123")
+                .price(new java.math.BigDecimal("9.99"))
+                .quantityOnHand(10)
+                .build();
+        when(beerRepository.findById(1)).thenReturn(Optional.of(existing));
+        // After mapper applies patch, simulate repository save returning updated
+        Beer saved = Beer.builder()
+                .id(1)
+                .beerName("New Name")
+                .beerStyle("IPA")
+                .upc("123")
+                .price(new java.math.BigDecimal("10.49"))
+                .quantityOnHand(10)
+                .build();
+        when(beerRepository.save(existing)).thenReturn(saved);
+        BeerDto mapped = BeerDto.builder()
+                .id(1)
+                .beerName("New Name")
+                .beerStyle("IPA")
+                .upc("123")
+                .price(new java.math.BigDecimal("10.49"))
+                .quantityOnHand(10)
+                .build();
+        when(beerMapper.beerToBeerDto(saved)).thenReturn(mapped);
+
+        // Patch DTO
+        com.cherylorcutt.juniemvc.models.BeerPatchDto patch = com.cherylorcutt.juniemvc.models.BeerPatchDto.builder()
+                .beerName("New Name")
+                .price(new java.math.BigDecimal("10.49"))
+                .build();
+
+        // When
+        BeerDto result = beerService.patchBeer(1, patch);
+
+        // Then
+        assertThat(result.getBeerName()).isEqualTo("New Name");
+        assertThat(result.getPrice()).isEqualByComparingTo("10.49");
+        verify(beerRepository).findById(1);
+        verify(beerMapper).updateBeerFromPatch(patch, existing);
+        verify(beerRepository).save(existing);
+        verify(beerMapper).beerToBeerDto(saved);
+    }
 }
