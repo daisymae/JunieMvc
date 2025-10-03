@@ -258,3 +258,54 @@ All OpenAPI-related npm scripts live under openapi/package.json and use Redocly 
   - npm test
 
 The npm test command runs redocly lint, which validates the structure, $ref links, and style rules of the OpenAPI definition. Ensure it passes before committing changes to the API docs.
+
+## Project structure and key paths
+- Backend (Spring Boot): src/main/java, src/main/resources
+- Frontend (React + Vite + TypeScript): src/main/frontend
+  - App code: src/main/frontend/src
+  - Generated API client (after generation): src/main/frontend/src/lib/api
+- Static assets served in production: src/main/resources/static (built by Vite)
+- OpenAPI spec and tooling: openapi/
+- Tests:
+  - Backend: src/test/java
+  - Frontend: src/main/frontend (Jest + Testing Library)
+
+## Developer commands (from repository root unless noted)
+- Backend dev: ./mvnw spring-boot:run
+- Frontend dev: cd src/main/frontend && npm ci && npm run dev (http://localhost:5173)
+- Generate API client (frontend): cd src/main/frontend && npm run generate:api
+- Lint/Format (frontend): cd src/main/frontend && npm run lint && npm run format
+- Frontend tests: cd src/main/frontend && npm test
+- OpenAPI lint/build: cd openapi && npm ci && npm test && npm run build
+- Build full app (backend + frontend): ./mvnw clean package
+- Clean static assets: ./mvnw clean
+
+## Build integration (frontend-maven-plugin)
+- The Maven build runs the frontend build during generate-resources using frontend-maven-plugin.
+- Output is placed under src/main/resources/static and packaged into the JAR under BOOT-INF/classes/static.
+- Ensure vite.config.ts has base:'/' and build.outDir '../resources/static'.
+
+## Frontend OpenAPI client generation
+- Tooling: openapi-typescript-codegen (dev dependency in frontend)
+- Script: npm run generate:api (configured to read openapi/openapi/openapi.yaml and output to src/lib/api)
+- After generation, services in src/services wrap the generated client for consistent usage.
+
+## Node and npm versions
+- Use Node.js 24.x and npm 11.x as per prompts/requirements.md (example: Node v24.8.0)
+- Recommended: nvm use 24 (or specify exact) in development shells to avoid version drift.
+
+## SPA deep link fallback
+- Spring forwards unknown non-API routes (without a dot) to /index.html via FrontendForwardingController.
+- Verify by hitting /beers or /orders/123 directly in the packaged app; the React router should render the correct page.
+
+## Onboarding checklist (≤ 15 minutes)
+1) Prereqs: Install JDK 21, Node 24.x (npm 11.x), Docker (for Testcontainers if applicable).
+2) Clone repo and in repo root run: ./mvnw -q -DskipTests package (first build downloads dependencies).
+3) In a new terminal: cd openapi && npm ci && npm test (lint spec), optional: npm run build.
+4) Frontend: cd src/main/frontend && npm ci && npm run dev (dev server on 5173). Vite proxy forwards /api to :8080.
+5) Backend dev: ./mvnw spring-boot:run (serves API at :8080). Visit http://localhost:5173.
+6) Generate API types if needed: cd src/main/frontend && npm run generate:api.
+7) Run frontend tests: cd src/main/frontend && npm test.
+8) Build full app: from repo root, ./mvnw clean package; then run the JAR and validate deep links work.
+
+Cross-reference: See prompts/requirements.md for detailed rationales, troubleshooting, and version pins.
