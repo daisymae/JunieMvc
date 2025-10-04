@@ -3,6 +3,11 @@ import React from 'react'
 import Beers from '../Beers'
 import { MemoryRouter } from 'react-router-dom'
 
+// Share spies with the mock so we can assert calls
+const setBeerName = jest.fn()
+const setPage = jest.fn()
+const setBeerStyle = jest.fn()
+
 jest.mock('../../hooks/useBeers', () => {
   return {
     __esModule: true,
@@ -23,16 +28,16 @@ jest.mock('../../hooks/useBeers', () => {
       size: 10,
       beerName: '',
       beerStyle: '',
-      setPage: jest.fn(),
-      setBeerName: jest.fn(),
-      setBeerStyle: jest.fn(),
+      setPage,
+      setBeerName,
+      setBeerStyle,
       refetch: jest.fn(),
     })),
   }
 })
 
 describe('Beers route', () => {
-  it('renders table and allows filtering input', () => {
+  it('renders table and triggers filter state changes', () => {
     render(
       <MemoryRouter>
         <Beers />
@@ -44,6 +49,7 @@ describe('Beers route', () => {
 
     const nameInput = screen.getByPlaceholderText('Search name') as HTMLInputElement
     fireEvent.change(nameInput, { target: { value: 'ipa' } })
-    expect(nameInput.value).toBe('ipa')
+    expect(setPage).toHaveBeenCalledWith(0)
+    expect(setBeerName).toHaveBeenCalledWith('ipa')
   })
 })

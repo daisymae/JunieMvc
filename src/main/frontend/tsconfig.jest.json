@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "noUncheckedIndexedAccess": false,
+    "types": ["node", "jest", "jest-environment-jsdom", "react", "react-dom"]
+  },
+  "include": ["src"]
+}

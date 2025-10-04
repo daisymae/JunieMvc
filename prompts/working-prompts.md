@@ -98,3 +98,24 @@ Complete the task list `prompts/tasks.md`. Use information from `prompts/require
 
 Implement the tasks in the task list. Focus on completing the tasks in order. Mark the task complete as it is done
 using [x]. As each step is completed, it is very important to update the task list mark and the task as done [x].
+
+
+-------------------------------------------
+
+** RUN THIS IN ASK MODE **
+Inspect the files `prompts/requirements.md`, `prompts/plan.md`. These change have been implemented in the project.
+Review the project as needed. Plan additional sections in the guideline.md file for the changes which have been implemented in the project.
+Include instructions for the project structure, and for building and testing the frontend project.
+Also identify any best practices used for the frontend code.
+
+-------------------------------------------
+The frontend project has build errors. Fix errors, verify tests are passing.
+
+------------------------------------------
+The command `npm run lint` shows lint errors. 
+Inspect and fix the lint errors. Verify there are no lint errors.
+
+--------------------------------------------
+
+Inspect the frontend project. The styling for radix and shadcn if not working properly.
+Make necessary changes to fix the styling. Verify the project builds and tests run without errors.

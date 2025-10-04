@@ -1,7 +1,16 @@
 import axios, { AxiosError } from 'axios'
 
 // Base URL: prefer VITE_API_BASE or fallback to /api/v1 (proxied in dev)
-const baseURL = import.meta.env.VITE_API_BASE ?? '/api/v1'
+let viteBase: string | undefined
+try {
+  // Access import.meta safely so TypeScript in Jest (CJS) doesn't error
+  // eslint-disable-next-line no-eval
+  const meta = (0, eval)('import.meta') as any
+  viteBase = meta?.env?.VITE_API_BASE
+} catch {
+  // ignore - not running under Vite
+}
+const baseURL = viteBase ?? (typeof process !== 'undefined' ? (process.env as any)?.VITE_API_BASE : undefined) ?? '/api/v1'
 
 export const http = axios.create({
   baseURL,

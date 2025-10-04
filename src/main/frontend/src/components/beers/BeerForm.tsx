@@ -2,10 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { Beer } from '../../services/beers'
+import { BEER_STYLES } from '../../constants/beerStyles'
 
 export type BeerFormValues = {
   beerName: string
   beerStyle: string
+  upc: string
   price?: number
   quantityOnHand?: number
   description?: string
@@ -21,6 +23,7 @@ export default function BeerForm({ initialValues, onSubmit, submittingText = 'Sa
   const [values, setValues] = useState<BeerFormValues>({
     beerName: initialValues?.beerName ?? '',
     beerStyle: initialValues?.beerStyle ?? '',
+    upc: initialValues?.upc ?? '',
     price: initialValues?.price,
     quantityOnHand: initialValues?.quantityOnHand ?? 0,
     description: initialValues?.description ?? '',
@@ -32,17 +35,19 @@ export default function BeerForm({ initialValues, onSubmit, submittingText = 'Sa
     setValues({
       beerName: initialValues?.beerName ?? '',
       beerStyle: initialValues?.beerStyle ?? '',
+      upc: initialValues?.upc ?? '',
       price: initialValues?.price,
       quantityOnHand: initialValues?.quantityOnHand ?? 0,
       description: initialValues?.description ?? '',
     })
-  }, [initialValues?.beerName, initialValues?.beerStyle, initialValues?.price, initialValues?.quantityOnHand, initialValues?.description])
+  }, [initialValues?.beerName, initialValues?.beerStyle, initialValues?.upc, initialValues?.price, initialValues?.quantityOnHand, initialValues?.description])
 
   const validate = useMemo(() => (v: BeerFormValues) => {
     const e: Record<string, string> = {}
     // Mirror typical backend rules used in Spring Boot Beer service
     if (!v.beerName || v.beerName.trim().length < 3) e.beerName = 'Name must be at least 3 characters'
-    if (!v.beerStyle || v.beerStyle.trim().length < 3) e.beerStyle = 'Style must be at least 3 characters'
+    if (!v.beerStyle) e.beerStyle = 'Select a style'
+    if (!v.upc || v.upc.trim().length < 5) e.upc = 'UPC is required'
     if (v.price !== undefined && (isNaN(v.price) || v.price < 0)) e.price = 'Price must be a positive number'
     if (v.quantityOnHand !== undefined && (isNaN(Number(v.quantityOnHand)) || Number(v.quantityOnHand) < 0)) e.quantityOnHand = 'Quantity must be >= 0'
     if (v.description && v.description.length > 1000) e.description = 'Description too long'
@@ -77,12 +82,27 @@ export default function BeerForm({ initialValues, onSubmit, submittingText = 'Sa
 
       <div>
         <label className="block text-xs text-zinc-600 mb-1">Style</label>
-        <Input
+        <select
+          className="w-full rounded-md border border-zinc-300 p-2 text-sm bg-white"
           value={values.beerStyle}
           onChange={(e) => setValues((s) => ({ ...s, beerStyle: e.target.value }))}
-          placeholder="e.g., IPA"
-        />
+        >
+          <option value="" disabled>Choose a style…</option>
+          {BEER_STYLES.map((s) => (
+            <option key={s} value={s}>{s}</option>
+          ))}
+        </select>
         {errors.beerStyle && <div className="text-xs text-red-600 mt-1">{errors.beerStyle}</div>}
+      </div>
+
+      <div>
+        <label className="block text-xs text-zinc-600 mb-1">UPC</label>
+        <Input
+          value={values.upc}
+          onChange={(e) => setValues((s) => ({ ...s, upc: e.target.value }))}
+          placeholder="e.g., 012345678905"
+        />
+        {errors.upc && <div className="text-xs text-red-600 mt-1">{errors.upc}</div>}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

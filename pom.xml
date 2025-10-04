@@ -109,14 +109,14 @@
         </configuration>
         <executions>
           <execution>
-            <id>npm-ci</id>
+            <id>npm-install</id>
             <goals>
               <goal>install-node-and-npm</goal>
               <goal>npm</goal>
             </goals>
             <phase>generate-resources</phase>
             <configuration>
-              <arguments>ci</arguments>
+              <arguments>install</arguments>
             </configuration>
           </execution>
           <execution>
